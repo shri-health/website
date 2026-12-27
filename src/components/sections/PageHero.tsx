@@ -19,12 +19,12 @@ export function PageHero({ title, intro, crumb, path, image, children }: { title
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: crumb, path }])} />
       {image && (
         <>
-          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: image.position ?? "center" }} />
+          <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="object-cover motion-safe:animate-[herozoom_2.4s_cubic-bezier(.22,1,.36,1)_both]" style={{ objectPosition: image.position ?? "center" }} />
           <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(6_32_30/0.92)_0%,rgb(6_32_30/0.7)_45%,rgb(6_32_30/0.15)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(6_32_30/0.75)_0%,rgb(6_32_30/0.88)_100%)]" />
         </>
       )}
       <div className={cn("relative mx-auto max-w-[90rem] px-4 pb-16 pt-36 sm:px-6 lg:px-10 lg:pb-24 lg:pt-44", onPhoto && "flex min-h-[78svh] flex-col justify-end lg:min-h-[86svh]")}>
-        <nav aria-label="Breadcrumb">
+        <nav aria-label="Breadcrumb" className="motion-safe:animate-[heroup_.9s_cubic-bezier(.22,1,.36,1)_.1s_both]">
           <ol className={cn("flex gap-2", onPhoto ? "text-white/65" : "text-ink-muted")}>
             <li>
               <Link href="/" className={cn("hover:underline", onPhoto ? "hover:text-white" : "hover:text-ink")}>
@@ -37,8 +37,8 @@ export function PageHero({ title, intro, crumb, path, image, children }: { title
             </li>
           </ol>
         </nav>
-        <h1 className="type-hero mt-8 max-w-4xl">{title}</h1>
-        <p className={cn("measure mt-7 text-lg", onPhoto ? "text-white/80" : "text-ink-soft")}>{intro}</p>
+        <h1 className="type-hero mt-8 max-w-4xl motion-safe:animate-[heroup_1s_cubic-bezier(.22,1,.36,1)_.2s_both]">{title}</h1>
+        <p className={cn("measure mt-7 text-lg motion-safe:animate-[heroup_1s_cubic-bezier(.22,1,.36,1)_.35s_both]", onPhoto ? "text-white/80" : "text-ink-soft")}>{intro}</p>
         {children}
       </div>
     </div>

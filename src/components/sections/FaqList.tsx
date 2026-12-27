@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Label } from "@/components/ui/Label";
 import { RevealText } from "@/components/motion/RevealText";
+import { Stagger } from "@/components/motion/Scroll";
 
 /** Accordion that opens smoothly (grid-row animation) and keeps one answer open at a time. */
 export function FaqList({ faqs, title = "Questions families ask us" }: { faqs: Faq[]; title?: string }) {
@@ -28,11 +29,11 @@ export function FaqList({ faqs, title = "Questions families ask us" }: { faqs: F
             . A person answers.
           </p>
         </div>
-        <div className="border-t border-line">
+        <Stagger className="border-t border-line" y={24} each={0.07}>
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="border-b border-line">
+              <div key={f.q} data-stagger className="border-b border-line">
                 <h3>
                   <button
                     type="button"
@@ -57,7 +58,7 @@ export function FaqList({ faqs, title = "Questions families ask us" }: { faqs: F
               </div>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

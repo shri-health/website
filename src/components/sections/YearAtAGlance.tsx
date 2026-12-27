@@ -1,5 +1,6 @@
 import { careRhythm, type CareRhythm } from "@/content/care";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import { YearBuild } from "@/components/motion/Scroll";
 
 const MONTHS = 12;
 
@@ -22,7 +23,7 @@ export function YearAtAGlance({ headingLevel = "h2" }: { headingLevel?: "h1" | "
         </p>
       </div>
 
-      <div className="mt-16 rounded-lg border border-line bg-ivory p-5 sm:p-8 lg:p-10">
+      <YearBuild className="mt-16 rounded-lg border border-line bg-ivory p-5 sm:p-8 lg:p-10">
         <div aria-hidden className="mb-4 hidden grid-cols-[17rem_1fr_9rem] gap-8 text-sm text-ink-muted lg:grid">
           <span />
           <span className="grid grid-cols-12">
@@ -39,14 +40,14 @@ export function YearAtAGlance({ headingLevel = "h2" }: { headingLevel?: "h1" | "
             <Row key={row.id} row={row} />
           ))}
         </ul>
-      </div>
+      </YearBuild>
     </Section>
   );
 }
 
 function Row({ row }: { row: CareRhythm }) {
   return (
-    <li className="grid gap-x-8 gap-y-3 py-6 lg:grid-cols-[17rem_1fr_9rem] lg:items-center">
+    <li data-row className="grid gap-x-8 gap-y-3 py-6 lg:grid-cols-[17rem_1fr_9rem] lg:items-center">
       <div>
         <h3 className="type-h3">{row.label}</h3>
         <p className="text-ink-soft">{row.cadence}</p>
@@ -55,11 +56,12 @@ function Row({ row }: { row: CareRhythm }) {
       <div aria-hidden className="relative h-6">
         <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line-strong" />
         {row.perYear === null ? (
-          <div className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-gradient-to-r from-green-600 via-green-700 to-green-600" />
+          <div data-bar className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-gradient-to-r from-green-600 via-green-700 to-green-600" />
         ) : (
           marks(row.perYear).map((x, i) => (
             <span
               key={i}
+              data-mark
               className={
                 row.perYear! >= 36
                   ? "absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-green-600"

@@ -16,17 +16,21 @@ import { PlanCard } from "./PlanCard";
 export function PlansSection({ detailed, title, intro, headingId = "plans-heading" }: { detailed?: boolean; title: string; intro: string; headingId?: string }) {
   const [index, setIndex] = useState(0);
   const root = useRef<HTMLDivElement>(null);
+  const dealt = useRef(false);
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
       const panel = root.current?.querySelector(`[data-panel="${index}"]`);
       if (!panel) return;
-      gsap.fromTo(panel.querySelectorAll("[data-card]"), { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out", stagger: 0.08 });
+      // The first deal waits until the cards scroll into view; tab switches deal at once.
+      const trigger = dealt.current ? undefined : { trigger: panel, start: "top 80%", once: true };
+      dealt.current = true;
+      gsap.fromTo(panel.querySelectorAll("[data-card]"), { y: 60, autoAlpha: 0, rotate: 1.5 }, { y: 0, autoAlpha: 1, rotate: 0, duration: 0.9, ease: "expo.out", stagger: 0.1, scrollTrigger: trigger });
       panel.querySelectorAll<HTMLElement>("[data-price]").forEach((el) => {
         const to = Number(el.dataset.price);
         const o = { v: to * 0.6 };
-        gsap.to(o, { v: to, duration: 0.9, ease: "power3.out", onUpdate: () => (el.textContent = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Math.round(o.v / 100) * 100)) });
+        gsap.to(o, { v: to, duration: 0.9, ease: "power3.out", scrollTrigger: trigger, onUpdate: () => (el.textContent = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Math.round(o.v / 100) * 100)) });
       });
     },
     { scope: root, dependencies: [index] },

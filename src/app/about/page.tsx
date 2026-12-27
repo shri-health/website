@@ -5,6 +5,8 @@ import { Section } from "@/components/ui/Section";
 import { CareTeam } from "@/components/sections/CareTeam";
 import { PageHero } from "@/components/sections/PageHero";
 import { heroPhoto } from "@/lib/photos";
+import { ImageReveal, Stagger } from "@/components/motion/Scroll";
+import { ScrollWords } from "@/components/motion/Interactive";
 
 export const metadata = pageMetadata({
   title: "About us",
@@ -46,18 +48,19 @@ export default function AboutPage() {
       <Section tone="surface" labelledBy="why-heading">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
-            <h2 id="why-heading" className="type-h2">
-              Why we started
-            </h2>
-            <p className="measure mt-8 text-lg text-ink-soft">
-              Too many people meet a doctor only when something has gone wrong. After 60, with children often in another city, we
-              believe someone qualified should always be paying attention.
-            </p>
+            <Stagger>
+              <h2 data-stagger id="why-heading" className="type-h2">
+                Why we started
+              </h2>
+              <p data-stagger className="measure mt-8 text-lg text-ink-soft">
+                Too many people meet a doctor only when something has gone wrong. After 60, with children often in another city, we
+                believe someone qualified should always be paying attention.
+              </p>
+            </Stagger>
+            <ImageReveal src="/images/photos/why-3.webp" alt="An older couple laughing together on a garden bench" className="mt-12 aspect-[4/3]" />
           </div>
-          <figure className="self-start rounded-lg bg-green-900 p-8 text-white sm:p-12">
-            <blockquote className="font-display text-[2rem] leading-snug sm:text-[2.4rem]">
-              “We don’t sell health tests. We become your personal health team.”
-            </blockquote>
+          <figure className="self-start rounded-lg bg-green-900 p-8 text-white sm:p-12 lg:sticky lg:top-32">
+            <ScrollWords as="blockquote" text="“We don’t sell health tests. We become your personal health team.”" className="font-display text-[2rem] leading-snug sm:text-[2.4rem]" />
             <figcaption className="mt-10 border-t border-white/15 pt-6">
               <p className="font-semibold">{site.legalName}</p>
             </figcaption>
@@ -65,30 +68,40 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <div className="px-3">
+        <ImageReveal src="/images/photos/why-1.webp" alt="Four older friends laughing together outdoors" className="mx-auto h-[55svh] max-w-[90rem] lg:h-[70svh]" sizes="100vw" drift={18} position="center 35%" />
+      </div>
+
       <Section labelledBy="believe-heading">
         <h2 id="believe-heading" className="type-h2">
           What we believe
         </h2>
-        <div className="mt-16 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
-          {beliefs.map((b) => (
-            <div key={b.title} className="bg-surface p-8 lg:p-10">
-              <h3 className="type-h3">{b.title}</h3>
-              <p className="mt-3 text-ink-soft">{b.body}</p>
+        <Stagger className="mt-16 grid gap-3 md:grid-cols-2">
+          {beliefs.map((b, i) => (
+            <div key={b.title} data-stagger className="group rounded-lg border border-line bg-surface p-8 transition-colors duration-500 hover:bg-green-800 hover:text-white lg:p-10">
+              <span className="text-lg tabular-nums text-gold-700 group-hover:text-gold-300">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="type-h3 mt-6">{b.title}</h3>
+              <p className="mt-3 text-ink-soft group-hover:text-white/75">{b.body}</p>
             </div>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
       <CareTeam />
 
       <Section tone="surface" labelledBy="about-cta">
-        <div className="flex flex-col items-start gap-8 rounded-lg bg-ivory-2 px-6 py-14 sm:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-16">
-          <h2 id="about-cta" className="type-h2 max-w-2xl">
-            Meet a nurse at home before you decide
-          </h2>
-          <ButtonLink href="/contact#enquiry" size="lg">
-            Book a home visit
-          </ButtonLink>
+        <div className="grid items-center overflow-hidden rounded-lg bg-ivory-2 lg:grid-cols-[1.2fr_1fr]">
+          <Stagger className="px-6 py-14 sm:px-12 lg:px-16">
+            <h2 data-stagger id="about-cta" className="type-h2 max-w-xl">
+              Meet a nurse at home before you decide
+            </h2>
+            <div data-stagger>
+              <ButtonLink href="/contact#enquiry" size="lg" className="mt-10">
+                Book a home visit
+              </ButtonLink>
+            </div>
+          </Stagger>
+          <ImageReveal src="/images/photos/nurse-visit.webp" alt="A nurse visiting an older man at home" className="aspect-[4/3] h-full rounded-none" radius="0rem" />
         </div>
       </Section>
     </>

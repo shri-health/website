@@ -222,3 +222,16 @@ service area, whether the band is included in the price, and a legal review of `
 - Credit anything whose licence needs it in `content/credits.ts` → `photoCredits` (Pexels: none needed; Unsplash: photographer credit appreciated). They appear in the attribution line at the foot of `/terms`.
 - The earlier Openverse/Wikimedia photos were removed as not professional enough. Unsplash/Pexels block automated downloads, so photos are added by hand (or via their official APIs with a key).
 - The founder's name was removed from the site at client request (About page, `site.ts`, JSON-LD).
+
+
+## Inner-page motion (`components/motion/Scroll.tsx`)
+
+Pick the piece that fits the content; don't put the same fade on everything. All render their final state under reduced motion.
+
+- `Stagger` — children marked `data-stagger` rise in one after another (FAQ, belief cards, care team, lists).
+- `ImageReveal` — photo unveiled by a rising mask, then gentle parallax (`drift`); `radius` must match the container's corners.
+- `StepTimeline` — How it works "Getting started": scroll-drawn line, steps light up, pinned photo swaps per step (inline photos on mobile).
+- `PulseLine` — heart-rate trace that draws itself (band section).
+- `YearBuild` — the year-of-care chart builds row by row (`data-row`, `data-bar`, `data-mark`).
+- `PageHero` photos settle from a slight zoom and the text rises in (CSS keyframes `herozoom`, `heroup`).
+- Plans cards deal in (and prices count up) only once scrolled into view.

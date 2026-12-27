@@ -8,6 +8,7 @@ import { FaqList } from "@/components/sections/FaqList";
 import { PageHero } from "@/components/sections/PageHero";
 import { PlansSection } from "@/components/sections/PlansSection";
 import { heroPhoto } from "@/lib/photos";
+import { ImageReveal, Stagger } from "@/components/motion/Scroll";
 
 export const metadata = pageMetadata({
   title: "Plans and prices",
@@ -40,13 +41,14 @@ export default function PlansPage() {
               Every lab test, listed
             </h2>
             <p className="measure mt-6 text-lg text-ink-soft">Samples are collected at home.</p>
+            <ImageReveal src="/images/photos/lab-test.webp" alt="A blood sample being taken from an older man at home" className="mt-10 aspect-[4/3]" position="40% center" />
           </div>
-          <div className="border-t border-line">
+          <Stagger className="self-start border-t border-line">
             {panelOrder.map((id) => {
               const panel = labPanels[id];
               const total = panel.groups.reduce((n, g) => n + g.tests.length, 0);
               return (
-                <details key={id} id={`lab-${id}`} className="group scroll-mt-28 border-b border-line">
+                <details key={id} id={`lab-${id}`} data-stagger className="group scroll-mt-28 border-b border-line">
                   <summary className="flex cursor-pointer items-center justify-between gap-6 py-6">
                     <span className="font-display text-[1.5rem]">{panel.name}</span>
                     <span className="shrink-0 text-ink-muted">
@@ -69,7 +71,7 @@ export default function PlansPage() {
                 </details>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -83,13 +85,14 @@ export default function PlansPage() {
               A care membership, not insurance. Keep your health cover.
             </p>
           </div>
-          <ul className="divide-y divide-line border-y border-line">
+          <Stagger as="ul" className="divide-y divide-line border-y border-line" y={20} each={0.06}>
             {exclusions.map((e) => (
-              <li key={e} className="py-4 text-ink-soft">
+              <li key={e} data-stagger className="flex gap-4 py-4 text-ink-soft">
+                <span aria-hidden className="mt-[0.55em] h-px w-4 shrink-0 bg-ink-muted" />
                 {e}
               </li>
             ))}
-          </ul>
+          </Stagger>
         </div>
       </Section>
 
