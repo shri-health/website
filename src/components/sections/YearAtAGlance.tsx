@@ -75,7 +75,7 @@ function Row({ row }: { row: CareRhythm }) {
       </div>
 
       <p className="flex items-baseline gap-2 lg:block lg:text-right">
-        <span className="font-serif text-2xl tabular-nums">{row.perYear ?? "Daily"}</span>
+        <span className="font-display text-2xl tabular-nums">{row.perYear ?? "Daily"}</span>
         <span className="text-ink-soft lg:block">{row.outcome}</span>
       </p>
     </li>

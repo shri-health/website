@@ -133,14 +133,14 @@ export function CareOrbit() {
           <RevealText id="team-heading" text="The same few people, always around you." className="type-h2 mt-5" />
           <p className="measure mt-5 text-lg text-ink-soft">Drag the circle, or pick a name. You never explain your history twice.</p>
           <div className="mt-10 min-h-[9rem] rounded-md bg-surface p-6 ring-1 ring-line" aria-live="polite">
-            <p className="font-serif text-2xl">{team[active].role}</p>
+            <p className="font-display text-2xl">{team[active].role}</p>
             <p className="mt-2 text-ink-soft">{team[active].detail}</p>
           </div>
         </div>
 
         <div ref={wrap} className="relative aspect-square w-full touch-pan-y select-none">
           <canvas ref={canvas} className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing" aria-hidden />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ivory/80 px-4 py-2 font-serif text-xl backdrop-blur">You</div>
+          <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ivory/80 px-4 py-2 font-display text-xl backdrop-blur">You</div>
           {team.map((m, i) => (
             <button
               key={m.role}

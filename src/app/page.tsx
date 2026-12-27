@@ -6,16 +6,16 @@ import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/ui/Section";
 import { BandShowcase } from "@/components/band/BandShowcase";
 import { BodyAtlas } from "@/components/body-atlas/BodyAtlas";
-import { HomeStory } from "@/components/home-story/HomeStory";
 import { AppDownload } from "@/components/sections/AppDownload";
 import { CareFlow } from "@/components/sections/CareFlow";
 import { CareOrbit } from "@/components/sections/CareOrbit";
+import { Comparison } from "@/components/sections/Comparison";
 import { EnquirySection } from "@/components/sections/EnquirySection";
-import { FactsMarquee } from "@/components/sections/FactsMarquee";
 import { FamilySection } from "@/components/sections/FamilySection";
 import { FaqList } from "@/components/sections/FaqList";
+import { HomeHero } from "@/components/sections/HomeHero";
 import { PlansSection } from "@/components/sections/PlansSection";
-import { YearDial } from "@/components/sections/YearDial";
+import { Cadence, Features, Problems, SolutionProcess, Vision } from "@/components/sections/StorySections";
 
 export const metadata = pageMetadata({
   description: `Home health care for older adults in ${site.serviceArea}. Nurse visits every 10 days, blood tests at home, monthly doctor consultations and a screenless health band, with a Health Manager on call 24 hours.`,
@@ -23,24 +23,28 @@ export const metadata = pageMetadata({
 });
 
 /*
- * One creative idea per section, never repeated:
- * 3D picture-book story (hero) → 3D body atlas → type ribbon → pinned band product moment →
- * living system diagram → scroll-swept year rings → orbiting care team → spotlight plan cards →
- * word-by-word quote → accordion → tilting app phone → form.
+ * One idea per section, never repeated (see WEBSITE_GUIDE.md §4):
+ * still hero + services ribbon → vision (words light up) → problem rows (fill on hover) →
+ * solution + process (line draws) → Body Atlas (3D) → cadence tabs → wristband (pinned 3D) →
+ * features bento (spotlight) → care diagram (flowing lines) → comparison table → plans →
+ * team orbit → family quote → FAQ → app → enquiry.
  */
 export default function HomePage() {
   return (
     <>
-      <HomeStory />
+      <HomeHero />
+      <Vision />
+      <Problems />
+      <SolutionProcess />
       <BodyAtlas />
-      <FactsMarquee />
+      <Cadence />
       <BandShowcase />
+      <Features />
       <CareFlow />
-      <YearDial />
-      <CareOrbit />
+      <Comparison />
       <Section tone="surface" labelledBy="plans-heading">
         <PlansSection
-          title="Straightforward plans"
+          title="Choose your level of care"
           intro={`From ${formatRupees(lowestPlan.price)} a month. Every plan includes your Health Manager, three nurse visits a month and a connected health band.`}
         />
         <p className="mt-10">
@@ -49,6 +53,7 @@ export default function HomePage() {
           </Link>
         </p>
       </Section>
+      <CareOrbit />
       <FamilySection />
       <FaqList faqs={faqs.slice(0, 6)} />
       <AppDownload />

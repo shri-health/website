@@ -11,8 +11,9 @@ rewritten for a marketing website (no personal reports, no uploads, no login).
 
 ## Aesthetic family
 Warm editorial × living 3D storybook.
-- Style references: me100.in (editorial serif, warm light ground, real product-UI cards, floating price bar),
-  omninotch.app (Apple-clean structure, generous air), ondropp.app (split hero panel with floating UI chips).
+- Style references (latest): fitosauna.com (grotesk, hairline grid, numbered rows, giant footer wordmark),
+  kznostudio.com (giant kinetic type, dotted sphere, preloader), humanisedigital.com (particles, preloader),
+  voyc.ai (italic-serif accents, system diagrams, pill labels). Content reference: the futuremed-lab preview of the HMaaS document.
 - The story is told by **3D animation first**. A visitor who reads nothing should still understand it,
   like a picture book for a five-year-old.
 
@@ -28,7 +29,7 @@ Warm editorial × living 3D storybook.
 | Accent | Logo gold `#C49A45` (decorative; gold text uses `#7A5A1C`) |
 | Lab (Body Atlas only) | Midnight green `#06201E`, scanner mint `#7FE3CF` |
 
-- **Headings:** Newsreader (editorial serif), 400–500, tight tracking. Sentence case.
+- **Headings:** Schibsted Grotesk 500, very tight tracking; Newsreader italic for a single accent phrase. Sentence case.
 - **Body and UI:** Geist, 17–18px body, never below 15px.
 - Radius: panels 28px, cards 20px, inputs 14px, buttons pill.
 - Shadows: one soft lift for floating UI chips only.

@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/config/site";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { Preloader, preloaderBootScript } from "@/components/layout/Preloader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
@@ -15,7 +16,8 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "sw
 /* Geist Mono: small technical labels only (section indices, data readouts). */
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-/* Newsreader: an editorial serif for headings, warm and easy to read at large sizes. */
+/* Schibsted Grotesk: display headlines. Newsreader italic: the occasional accent phrase. */
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap", weight: ["400", "500", "600"] });
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", weight: ["400", "500"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
@@ -43,16 +45,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f4ec",
+  themeColor: "#f3efe7",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${geistMono.variable} ${newsreader.variable}`}>
+    <html lang="en-IN" className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} ${schibsted.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preloaderBootScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <Preloader />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

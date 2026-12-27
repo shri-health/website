@@ -11,7 +11,7 @@ export function FactsMarquee() {
       <Marquee speed={45}>
         {facts.map((f) => (
           <span key={f} className="flex items-center">
-            <span className="whitespace-nowrap px-8 font-serif text-[clamp(1.6rem,1rem+2vw,2.75rem)] tracking-tight">{f}</span>
+            <span className="whitespace-nowrap px-8 font-display text-[clamp(1.6rem,1rem+2vw,2.75rem)] tracking-tight">{f}</span>
             <Image src={emblem} alt="" className="size-8 opacity-80" sizes="32px" />
           </span>
         ))}

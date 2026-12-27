@@ -1,5 +1,5 @@
 import { supportedWatches } from "@/content/care";
-import { storySteps } from "@/content/story";
+import { schedule } from "@/content/hmaas";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -23,7 +23,6 @@ const gettingStarted = [
 ];
 
 export default function HowItWorksPage() {
-  const care = storySteps.slice(1);
   return (
     <>
       <PageHero
@@ -38,7 +37,7 @@ export default function HowItWorksPage() {
         <ol className="mt-16 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
           {gettingStarted.map((s, i) => (
             <li key={s.title} className="bg-surface p-8">
-              <span className="font-serif text-2xl tabular-nums text-gold-700">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-display text-2xl tabular-nums text-gold-700">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="type-h3 mt-6">{s.title}</h3>
               <p className="mt-3 text-ink-soft">{s.body}</p>
             </li>
@@ -47,14 +46,28 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section tone="green" labelledBy="journey-heading">
-        <SectionHeading id="journey-heading" onDark title="After that, every month" intro="The same journey you can follow in the 3D story on our home page." />
-        <div className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
-          {care.map((c) => (
-            <div key={c.id} className="border-t border-white/15 pt-8">
-              <h3 className="font-serif text-[1.75rem] leading-tight">{c.caption}</h3>
-              <p className="mt-3 text-white/70">{c.detail}</p>
-            </div>
-          ))}
+        <SectionHeading id="journey-heading" onDark title="What you get, and when" intro="What you experience, what your care team does behind the scenes, and what you receive." />
+        <div className="mt-14 overflow-x-auto">
+          <table className="w-full min-w-[52rem] border-collapse text-left">
+            <thead>
+              <tr className="type-label text-white/55">
+                <th scope="col" className="pb-4 pr-6 font-medium">How often</th>
+                <th scope="col" className="pb-4 pr-6 font-medium">You</th>
+                <th scope="col" className="pb-4 pr-6 font-medium">Your care team</th>
+                <th scope="col" className="pb-4 font-medium">You receive</th>
+              </tr>
+            </thead>
+            <tbody>
+              {schedule.map((r) => (
+                <tr key={r.when} className="border-t border-white/12 align-top">
+                  <th scope="row" className="py-5 pr-6 font-display text-xl font-medium tracking-[-0.02em] text-ivory">{r.when}</th>
+                  <td className="py-5 pr-6 text-white/75">{r.you}</td>
+                  <td className="py-5 pr-6 text-white/75">{r.team}</td>
+                  <td className="py-5"><span className="type-label inline-block rounded-sm bg-white/10 px-3 py-2 text-gold-300">{r.get}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
 

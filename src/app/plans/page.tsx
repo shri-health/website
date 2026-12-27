@@ -46,7 +46,7 @@ export default function PlansPage() {
               return (
                 <details key={id} id={`lab-${id}`} className="group scroll-mt-28 border-b border-line">
                   <summary className="flex cursor-pointer items-center justify-between gap-6 py-6">
-                    <span className="font-serif text-[1.5rem]">{panel.name}</span>
+                    <span className="font-display text-[1.5rem]">{panel.name}</span>
                     <span className="shrink-0 text-ink-muted">
                       {total} tests<span className="group-open:hidden">, show</span>
                       <span className="hidden group-open:inline">, hide</span>

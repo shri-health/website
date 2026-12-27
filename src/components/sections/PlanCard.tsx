@@ -13,7 +13,7 @@ export function PlanCard({ plan, detailed }: { plan: Plan; detailed?: boolean })
           <h3 className="type-h3">{plan.name}</h3>
           {dark && <span className="rounded-full bg-gold-500 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-green-900">Most chosen</span>}
         </div>
-        <p className="mt-8 font-serif text-[3.25rem] leading-none tracking-tight tabular-nums" data-price={plan.price}>
+        <p className="mt-8 font-display text-[3.25rem] font-medium leading-none tracking-[-0.04em]" data-price={plan.price}>
           {formatRupees(plan.price)}
         </p>
         <p className={cn("mt-2", dark ? "text-white/65" : "text-ink-muted")}>{periodLabel[plan.period]}</p>

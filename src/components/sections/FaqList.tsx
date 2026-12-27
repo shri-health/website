@@ -18,7 +18,7 @@ export function FaqList({ faqs, title = "Questions families ask us" }: { faqs: F
       <JsonLd data={faqSchema(faqs)} />
       <div className="container-page grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-24">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <Label tone="green">Questions</Label>
+          <Label>Questions</Label>
           <RevealText id={`${uid}-h`} text={title} className="type-h2 mt-5" />
           <p className="mt-6 text-lg text-ink-soft">
             Something else on your mind? Call{" "}
@@ -40,7 +40,7 @@ export function FaqList({ faqs, title = "Questions families ask us" }: { faqs: F
                     aria-expanded={isOpen}
                     aria-controls={`${uid}-a${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-8 py-6 text-left font-serif text-[1.45rem] leading-snug transition-colors hover:text-green-700"
+                    className="group flex w-full items-center justify-between gap-8 py-6 text-left font-display text-[1.45rem] leading-snug transition-colors hover:text-green-700"
                   >
                     {f.q}
                     <span aria-hidden className={cn("relative grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-300", isOpen ? "bg-green-700 text-white" : "bg-surface ring-1 ring-line group-hover:ring-green-700")}>

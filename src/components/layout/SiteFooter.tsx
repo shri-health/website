@@ -1,25 +1,29 @@
 import Link from "next/link";
 import { footerNav, site } from "@/config/site";
 import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
-import { Logo } from "@/components/ui/Logo";
+import { Label } from "@/components/ui/Label";
 
+/** Footer: contact and links on a grid, then the name set edge to edge. */
 export function SiteFooter() {
   const { contact } = site;
   return (
-    <footer className="px-3 pb-28 sm:pb-3">
-      <div className="mx-auto max-w-[80rem] rounded-lg bg-green-900 px-6 pb-8 pt-16 text-white/70 sm:px-12">
-        <div className="grid gap-14 border-b border-white/10 pb-14 lg:grid-cols-[1.5fr_1fr_1fr]">
-          <div className="max-w-sm">
-            <Logo onDark />
-            <p className="mt-6">Doctor-led health care at home for older adults, with a Health Manager who answers day and night.</p>
+    <footer className="relative overflow-hidden bg-green-900 pb-24 text-white/70 sm:pb-0">
+      <div className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-6">
+        <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.6fr_1fr_1fr]">
+          <div>
+            <Label onDark>Talk to us</Label>
+            <a href={contact.phoneHref} className="mt-6 block font-display text-[clamp(2.2rem,1.4rem+3vw,4rem)] font-medium leading-none tracking-[-0.04em] text-ivory hover:text-gold-300">
+              {contact.phoneDisplay}
+            </a>
+            <p className="mt-3">Answered by a person, 24 hours a day.</p>
             <AppStoreButtons onDark className="mt-8" />
           </div>
           <nav aria-label="Footer">
-            <h2 className="text-sm font-medium text-white">Explore</h2>
-            <ul className="mt-5 space-y-3">
+            <Label onDark>Explore</Label>
+            <ul className="mt-6 space-y-2.5">
               {footerNav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white">
+                  <Link href={item.href} className="transition-colors hover:text-ivory">
                     {item.label}
                   </Link>
                 </li>
@@ -27,27 +31,30 @@ export function SiteFooter() {
             </ul>
           </nav>
           <div>
-            <h2 className="text-sm font-medium text-white">Talk to us</h2>
-            <a href={contact.phoneHref} className="mt-5 block font-serif text-3xl tabular-nums text-white hover:underline">
-              {contact.phoneDisplay}
-            </a>
-            <p className="mt-1">Answered 24 hours, every day</p>
-            <ul className="mt-6 space-y-3">
+            <Label onDark>Elsewhere</Label>
+            <ul className="mt-6 space-y-2.5">
               <li>
-                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                  WhatsApp us
+                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+                  WhatsApp
                 </a>
               </li>
               <li>
-                <a href={`mailto:${contact.email}`} className="hover:text-white">
+                <a href={`mailto:${contact.email}`} className="hover:text-ivory">
                   {contact.email}
                 </a>
               </li>
+              <li>{site.serviceArea}</li>
             </ul>
           </div>
         </div>
-        <p className="pt-8 text-xs text-white/50">© {site.legalName}. A care membership, not insurance. In a medical emergency, call 112.</p>
+        <div className="type-label flex flex-wrap justify-between gap-4 py-6 text-white/45">
+          <span>© {site.legalName}</span>
+          <span>A care membership, not insurance. In an emergency, call 112.</span>
+        </div>
       </div>
+      <p aria-hidden className="pointer-events-none select-none whitespace-nowrap text-center font-display text-[20.5vw] font-medium leading-[0.78] tracking-[-0.06em] text-ivory/[0.08]">
+        Shri Health
+      </p>
     </footer>
   );
 }

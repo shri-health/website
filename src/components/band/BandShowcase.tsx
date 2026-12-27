@@ -51,7 +51,7 @@ export function BandShowcase() {
   return (
     <section ref={root} aria-labelledby="band-heading" className="relative h-svh overflow-hidden bg-ivory-2">
       {/* Giant line of type behind the band */}
-      <p aria-hidden data-band-type className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap font-serif text-[22vw] leading-none tracking-tight text-ink/[0.06] lg:text-[16vw]">
+      <p aria-hidden data-band-type className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[22vw] leading-none tracking-tight text-ink/[0.06] lg:text-[16vw]">
         No screen. Just care. No screen. Just care.
       </p>
 

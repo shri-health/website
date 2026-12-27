@@ -22,7 +22,7 @@ export function FamilySection() {
         <ScrollWords
           as="blockquote"
           text="“Mummy always says she’s fine.” If you live in another city, you can’t be at every check-up. We can, and you’ll know how she really is."
-          className="mt-8 max-w-5xl font-serif text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.12] tracking-tight"
+          className="mt-8 max-w-5xl font-display text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.12] tracking-tight"
         />
         <div className="mt-16 grid gap-10 border-t border-white/15 pt-10 md:grid-cols-3">
           {points.map((p) => (

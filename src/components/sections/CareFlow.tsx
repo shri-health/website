@@ -48,7 +48,7 @@ export function CareFlow() {
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 size-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(196_154_69/0.14),transparent_60%)]" />
       <div className="container-page relative">
         <div className="mx-auto max-w-2xl text-center">
-          <Label>How care connects</Label>
+          <Label className="justify-center">How care connects</Label>
           <RevealText id="flow-heading" text="Every signal reaches a person who knows you." className="type-h2 mt-5" />
           <p className="mt-5 text-lg text-ink-soft">Follow a line. Nothing about your health sits unread in a report or an app.</p>
         </div>

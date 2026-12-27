@@ -60,7 +60,7 @@ export default function AboutPage() {
             </div>
           </div>
           <figure className="self-start rounded-lg bg-green-900 p-8 text-white sm:p-12">
-            <blockquote className="font-serif text-[2rem] leading-snug sm:text-[2.4rem]">
+            <blockquote className="font-display text-[2rem] leading-snug sm:text-[2.4rem]">
               “We don’t sell health tests. We become your personal health team.”
             </blockquote>
             <figcaption className="mt-10 border-t border-white/15 pt-6">

@@ -92,10 +92,10 @@ export function BodyAtlas() {
 
   return (
     <section ref={section} id="body-atlas" aria-labelledby="atlas-heading" className="scroll-mt-20 px-3 py-3">
-      <div className="mx-auto max-w-[80rem] overflow-hidden rounded-lg bg-lab text-white">
+      <div className="mx-auto max-w-[90rem] overflow-hidden rounded-lg bg-lab text-white">
         <div className="flex flex-col gap-8 px-6 pb-8 pt-16 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pt-20">
           <div className="max-w-2xl">
-            <Label tone="mint" onDark>
+            <Label onDark>
               Body Atlas
             </Label>
             <RevealText id="atlas-heading" text="Take a look inside" className="type-h2 mt-5" />
@@ -186,7 +186,7 @@ export function BodyAtlas() {
                   {index + 1} of {atlasSystems.length}
                   {touring && !paused ? ", guided tour" : ""}
                 </p>
-                <h3 className="mt-2 font-serif text-[2rem] leading-tight">{active.name}</h3>
+                <h3 className="mt-2 font-display text-[2rem] leading-tight">{active.name}</h3>
                 <p className="mt-3 text-white/75">{active.oneLiner}</p>
                 <dl className="mt-6 divide-y divide-white/10 border-y border-white/10">
                   {active.checks.map((c) => (
@@ -211,7 +211,7 @@ export function BodyAtlas() {
               </>
             ) : (
               <>
-                <h3 className="font-serif text-[2rem] leading-tight">Nine parts of you, looked after all year</h3>
+                <h3 className="font-display text-[2rem] leading-tight">Nine parts of you, looked after all year</h3>
                 <p className="mt-4 text-white/70">
                   Your nurse, doctor, lab and band each watch over different parts of the body. Tap an organ, pick from the list,
                   or start the guided tour.

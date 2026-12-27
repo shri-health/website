@@ -25,11 +25,11 @@ export function AppDownload() {
 
   return (
     <section ref={root} aria-labelledby="app-heading" className="px-3 py-3">
-      <div className="relative mx-auto grid max-w-[80rem] overflow-hidden rounded-lg bg-ivory-2 lg:grid-cols-[1fr_1fr]">
+      <div className="relative mx-auto grid max-w-[90rem] overflow-hidden rounded-lg bg-ivory-2 lg:grid-cols-[1fr_1fr]">
         <div className="px-7 py-16 sm:px-12 lg:px-16 lg:py-24">
           <Label>The app</Label>
           <h2 id="app-heading" className="type-h2 mt-5">
-            Your health, <em className="font-serif italic">in your pocket</em>
+            Your health, <em className="accent">in your pocket</em>
           </h2>
           <p className="measure mt-6 text-lg text-ink-soft">
             Big text, few buttons. See a report the moment your doctor has reviewed it, know who is coming on Thursday, and call your Health Manager with one tap. Free for members and their families.
@@ -60,7 +60,7 @@ function PhoneScreen() {
   return (
     <div className="overflow-hidden rounded-[2.25rem] bg-ivory px-5 pb-24 pt-11 text-ink">
       <p className="text-ink-muted">Thursday</p>
-      <p className="font-serif text-2xl">Good morning, Kamla ji</p>
+      <p className="font-display text-2xl">Good morning, Kamla ji</p>
       <div className="mt-5 rounded-2xl bg-green-700 p-4 text-white">
         <p className="text-sm text-white/70">Nurse visit today</p>
         <p className="text-lg font-medium">10:00 am, Priya</p>

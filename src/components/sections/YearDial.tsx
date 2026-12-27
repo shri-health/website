@@ -71,9 +71,9 @@ export function YearDial() {
     <section ref={root} aria-labelledby="year-heading" className="relative overflow-hidden bg-surface lg:h-svh">
       <div className="container-page grid h-full items-center gap-12 py-24 lg:grid-cols-[1fr_1.1fr] lg:py-0 lg:pt-16">
         <div>
-          <Label tone="green">Your year</Label>
+          <Label>Your year</Label>
           <h2 id="year-heading" className="type-h2 mt-5">
-            A year of care, <em className="font-serif italic">visit by visit</em>
+            A year of care, <em className="accent">visit by visit</em>
           </h2>
           <p className="measure mt-5 text-lg text-ink-soft">Not one check-up and a report you never read. Each ring is a kind of care; each dot is a time someone looks after you.</p>
           <ul className="mt-10 divide-y divide-line border-y border-line">
@@ -83,7 +83,7 @@ export function YearDial() {
                   <span className="font-medium">{r.label}</span>
                   <span className="ml-2 text-sm text-ink-muted">{r.cadence}</span>
                 </span>
-                <span data-count={r.perYear ?? 0} className="font-serif text-2xl tabular-nums text-green-700">
+                <span data-count={r.perYear ?? 0} className="font-display text-2xl tabular-nums text-green-700">
                   {r.perYear ?? "Daily"}
                 </span>
               </li>
@@ -155,7 +155,7 @@ export function YearDial() {
               <circle cx={C} cy={C - outer - 14} r="4" fill="var(--color-ink)" />
             </g>
             <circle cx={C} cy={C} r={R0 - 30} fill="var(--color-green-800)" />
-            <text x={C} y={C - 6} textAnchor="middle" className="fill-white font-serif text-[26px]">
+            <text x={C} y={C - 6} textAnchor="middle" className="fill-white font-display text-[26px]">
               One year
             </text>
             <text x={C} y={C + 20} textAnchor="middle" className="fill-gold-300 font-mono text-[10px] uppercase tracking-[0.14em]">

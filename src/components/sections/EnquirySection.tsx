@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Section } from "@/components/ui/Section";
+import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/cn";
 
 /** Enquiry form with direct contact beside it. Used on the home, plans and contact pages. */
@@ -10,7 +11,8 @@ export function EnquirySection({ source, title = "Book a home visit", headingLev
     <Section id="enquiry" labelledBy="enquiry-heading" className={cn("scroll-mt-24", className)}>
       <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-24">
         <div>
-          <H id="enquiry-heading" className={headingLevel === "h1" ? "type-hero" : "type-h2"}>
+          <Label>Start here</Label>
+          <H id="enquiry-heading" className={headingLevel === "h1" ? "type-hero mt-6" : "type-h2 mt-6"}>
             {title}
           </H>
           <p className="measure mt-6 text-lg text-ink-soft">
@@ -19,7 +21,7 @@ export function EnquirySection({ source, title = "Book a home visit", headingLev
           </p>
           <div className="mt-10 border-t border-line pt-8">
             <p className="text-ink-muted">Rather talk now?</p>
-            <a href={site.contact.phoneHref} className="mt-1 block font-serif text-4xl tabular-nums text-green-700 hover:underline">
+            <a href={site.contact.phoneHref} className="mt-1 block font-display text-4xl tabular-nums text-green-700 hover:underline">
               {site.contact.phoneDisplay}
             </a>
             <p className="mt-2 text-ink-soft">

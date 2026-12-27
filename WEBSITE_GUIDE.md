@@ -77,10 +77,11 @@ only these colours exist:
 | `lab`, `lab-2`, `scan`, `amber` | Body Atlas dark lab only |
 | `line`, `line-strong` | borders |
 
-- Type: **Newsreader** (serif headings, `type-hero`, `type-h2`), **Geist** (body/UI), **Geist Mono**
-  (small labels only, via `<Label>`). Body 17px; nothing below 15px.
-- Radius: `rounded-sm` 14px (inputs), `rounded-md` 20px (cards), `rounded-lg` 28px (panels), buttons pill.
-- Section labels: always `<Label tone="gold|green|mint">`.
+- Type: **Schibsted Grotesk** (display: `type-hero`, `type-h2`, `type-h3`, `font-display`), **Geist** (body/UI),
+  **Geist Mono** (indices, data), **Newsreader italic** only via `.accent` for one emphasised phrase.
+  Labels: `type-label` (tiny uppercase) inside `<Label>` (hairline + text). Body 17px.
+- Radius: `rounded-sm` 6px, `rounded-md` 10px, `rounded-lg` 16px. Buttons are squared blocks with a round arrow tab (`ButtonLink`, `arrow={false}` to hide).
+- Section labels: always `<Label>` (optionally `index="01"`). Content for the core sections lives in `content/hmaas.ts`.
 - Headings that should animate in: `<RevealText text="…" className="type-h2" />`.
 
 ### Anti-slop rules (hard)
@@ -96,17 +97,23 @@ The client wants **each section to feel different**. Never reuse a section's sig
 
 | Section | Component | Effect |
 |---|---|---|
-| Hero | `home-story/HomeStory` | Pinned 3D picture-book story, 6 scroll steps, open-source rigged characters |
-| Body Atlas | `body-atlas/BodyAtlas` | Interactive translucent body; menu/organ click flies camera; guided tour; read aloud |
-| Facts ribbon | `sections/FactsMarquee` | Infinite serif marquee with logo emblem separators |
-| Band | `band/BandShowcase` | Pinned product moment: 3D band turns, giant type slides behind, callouts arrive |
-| How care connects | `sections/CareFlow` | Living system diagram: flowing dashed paths, hover/tap nodes |
-| Year | `sections/YearDial` | Scroll-swept concentric "tree ring" year; dots light, counters climb |
+| Hero | `sections/HomeHero` | Still on purpose: giant grotesk type, stats, example health card, services ribbon (marquee) |
+| Vision | `sections/StorySections` → `Vision` | Quote lights up word by word on scroll |
+| Problem | `Problems` | Hairline rows fill dark on hover/focus |
+| Solution + process | `SolutionProcess` | Gold line draws through the three steps on scroll |
+| Body Atlas | `body-atlas/BodyAtlas` | Interactive translucent 3D body; organ/menu click flies camera; guided tour; read aloud |
+| Cadence | `Cadence` | Day 7 → Day 365 tabs with sliding indicator; checks rise in |
+| Wristband | `band/BandShowcase` | Pinned: 3D band on a wrist turns, giant type slides behind, callouts arrive |
+| Features | `Features` | Bento grid, cursor spotlight + tilt per tile |
+| How care connects | `sections/CareFlow` | Living system diagram with flowing dashed paths; hover/tap nodes |
+| Comparison | `sections/Comparison` | Table; Shri Health column highlighted |
+| Plans | `sections/PlansSection` | Sliding pill switch, cards re-deal, prices count up, spotlight |
 | Care team | `sections/CareOrbit` | 2D-canvas dotted sphere; team labels orbit; drag to spin |
-| Plans | `sections/PlansSection` | Sliding pill switch, cards re-deal, prices count up, cursor spotlight + tilt |
-| Families | `sections/FamilySection` | Quote lights up word by word on scroll, halftone halo |
-| FAQ | `sections/FaqList` | Smooth grid-row accordion |
-| App | `sections/AppDownload` | Phone tilts to cursor, notifications float in |
+| Families | `sections/FamilySection` | Quote lights up word by word, halftone halo |
+| FAQ / App / Enquiry | `FaqList`, `AppDownload`, `EnquirySection` | Grid-row accordion; tilting phone with floating notes; form |
+
+Global: first-visit **preloader** (`layout/Preloader.tsx`, once per session, skipped for reduced motion),
+**fullscreen menu** (`layout/MenuOverlay.tsx`), giant wordmark footer.
 
 Primitives in `components/motion/`: `RevealText`, `Magnetic`, `SpotlightCard`, `Marquee`, `ScrollWords`.
 Import GSAP **only** from `@/components/motion/gsap` (plugins registered once).
@@ -133,7 +140,16 @@ Lenis drives GSAP's ticker (`layout/SmoothScroll.tsx`), so ScrollTrigger stays i
   use `Shirt`, `Pants`, `Hair`, `Skin`, …). Add new files to `MODEL_FILES`.
 - Bones: GLTFLoader strips dots (`Fingers.R` → `FingersR`). Always use `findBone()` / `attachToBone()`.
 
-### Hero story (`components/home-story/`)
+### (Removed) hero story
+The earlier 3D picture-book hero was removed at the client's request. Do not reintroduce animated
+characters in the hero; the hero is intentionally still.
+
+### Wristband (`components/band/BandScene.tsx`)
+Built in code (no model file): a strap swept around a wrist-shaped oval (`strapGeometry`), a
+RoundedBox sensor pod (gold frame, dark glass, heartbeat LED), a clasp, and a forearm that fades out
+via an alpha gradient. Procedural `RoomEnvironment` lighting.
+
+### Old hero notes (for history)
 - `content/story.ts` (captions) ⇄ `scene/timeline.ts` (what happens at each progress value) ⇄
   `scene/layout.ts` (`shots`: one camera shot per step). **Keep all three in step.**
 - Progress: `useScrollSteps` maps each `[data-step]` element to an integer; the scene eases toward it.

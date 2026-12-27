@@ -16,7 +16,7 @@ export function CareTeam() {
         <div>
           <div className="rounded-lg bg-green-800 p-8 text-white sm:p-10">
             <h3 className="type-h3 text-gold-300">{healthManager.role}</h3>
-            <p className="mt-4 font-serif text-[1.75rem] leading-snug sm:text-[2.1rem]">{healthManager.detail}</p>
+            <p className="mt-4 font-display text-[1.75rem] leading-snug sm:text-[2.1rem]">{healthManager.detail}</p>
           </div>
           <dl className="mt-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
             {careTeam.map((m) => (

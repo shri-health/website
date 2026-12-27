@@ -12,25 +12,7 @@ import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
  * Files are meshopt-compressed GLBs in /public/models.
  */
 
-export const MODEL_FILES = [
-  "man",
-  "woman",
-  "armchair",
-  "plant",
-  "lamp",
-  "rug",
-  "door",
-  "sidetable",
-  "tube",
-  "microscope",
-  "labset",
-  "phone",
-  "house",
-  "body",
-  "heart",
-  "kidneys",
-  "brain",
-] as const;
+export const MODEL_FILES = ["body", "heart", "kidneys", "brain"] as const;
 export type ModelName = (typeof MODEL_FILES)[number];
 
 export const modelUrl = (name: ModelName) => `/models/${name}.glb`;
