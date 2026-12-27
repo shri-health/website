@@ -37,7 +37,7 @@ export function PlanCard({ plan, detailed }: { plan: Plan; detailed?: boolean })
         )}
 
         <div className="mt-auto pt-8">
-          <ButtonLink href="/contact#enquiry" variant={dark ? "light" : "secondary"} className="w-full">
+          <ButtonLink href="/contact#enquiry" variant={dark ? "soft" : "white"} className="w-full">
             Ask about {plan.name}
           </ButtonLink>
         </div>

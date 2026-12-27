@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import emblem from "../../../public/brand/emblem.png";
 import { useActionState, useEffect, useId, useRef, type ReactNode } from "react";
 import { submitEnquiry } from "@/actions/enquiry";
 import { site } from "@/config/site";
 import { Button } from "@/components/ui/Button";
-import { callTimes, enquiryFor, type EnquiryField, type EnquiryState } from "@/lib/enquiry";
+import { enquiryFor, type EnquiryField, type EnquiryState } from "@/lib/enquiry";
 import { cn } from "@/lib/cn";
 
 const initial: EnquiryState = { status: "idle" };
@@ -44,7 +46,13 @@ export function EnquiryForm({ source }: { source: string }) {
   const describe = (f: EnquiryField) => (err[f] ? `${id(f)}-error` : undefined);
 
   return (
-    <form action={action} noValidate className="grid gap-6">
+    <form action={action} noValidate className="grid gap-5">
+      <div>
+        <span aria-hidden className="grid size-11 place-items-center rounded-[0.6rem] bg-green-700">
+          <Image src={emblem} alt="" className="size-7 brightness-0 invert" sizes="28px" />
+        </span>
+        <h3 className="mt-5 text-[2rem] leading-tight tracking-[-0.02em]">Request a call back</h3>
+      </div>
       {state.status === "error" && (
         <div ref={statusRef} tabIndex={-1} role="alert" className="rounded-md bg-alert-bg p-4 font-semibold text-alert">
           {state.message}
@@ -67,17 +75,16 @@ export function EnquiryForm({ source }: { source: string }) {
           autoComplete="name"
           required
           defaultValue={val.name}
+          placeholder="Name"
           aria-invalid={!!err.name}
           aria-describedby={describe("name")}
           className={inputCls(!!err.name)}
         />
       </Field>
 
-      <Field id={id("phone")} label="Mobile number" hint="We will call you on this number." error={err.phone}>
+      <Field id={id("phone")} label="Your phone" error={err.phone}>
         <div className="flex">
-          <span className="grid place-items-center rounded-l-md border border-r-0 border-line-strong bg-ivory px-4 font-semibold text-ink-soft">
-            +91
-          </span>
+          <span className="grid place-items-center rounded-l-sm border border-r-0 border-line bg-ivory px-4 text-ink-soft">+91</span>
           <input
             id={id("phone")}
             name="phone"
@@ -87,26 +94,27 @@ export function EnquiryForm({ source }: { source: string }) {
             required
             defaultValue={val.phone}
             aria-invalid={!!err.phone}
-            aria-describedby={cn(`${id("phone")}-hint`, describe("phone"))}
+            placeholder="Mobile number"
+            aria-describedby={describe("phone")}
             className={cn(inputCls(!!err.phone), "rounded-l-none")}
           />
         </div>
       </Field>
 
       <fieldset aria-describedby={describe("forWhom")}>
-        <legend className="font-semibold">Who is the care for?</legend>
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <legend className="type-label text-green-700">Who is the care for?</legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {enquiryFor.map((opt, i) => (
             <label
               key={opt}
-              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-line-strong bg-surface px-4 py-3 transition-colors hover:border-ink-muted has-[:checked]:border-green-700 has-[:checked]:bg-green-50 has-[:checked]:ring-1 has-[:checked]:ring-green-700"
+              className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 transition-colors hover:border-line-strong has-[:checked]:border-green-700 has-[:checked]:bg-green-700 has-[:checked]:text-white"
             >
               <input
                 type="radio"
                 name="forWhom"
                 value={opt}
                 defaultChecked={val.forWhom ? val.forWhom === opt : i === 1}
-                className="size-5 accent-[var(--color-green-700)]"
+                className="sr-only"
               />
               <span>{opt}</span>
             </label>
@@ -115,28 +123,16 @@ export function EnquiryForm({ source }: { source: string }) {
         {err.forWhom && <ErrorText id={`${id("forWhom")}-error`}>{err.forWhom}</ErrorText>}
       </fieldset>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field id={id("city")} label="City or area (optional)" error={err.city}>
-          <input id={id("city")} name="city" type="text" autoComplete="address-level2" defaultValue={val.city} className={inputCls(false)} />
-        </Field>
-        <Field id={id("callTime")} label="Best time to call">
-          <select id={id("callTime")} name="callTime" defaultValue={val.callTime ?? callTimes[0]} className={cn(inputCls(false), "appearance-none bg-[length:1.2em] bg-[right_1rem_center] bg-no-repeat bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%230f4c49%22%20stroke-width=%222.2%22%3E%3Cpath%20d=%22m6%209%206%206%206-6%22/%3E%3C/svg%3E')] pr-12")}>
-            {callTimes.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </Field>
-      </div>
 
-      <Field id={id("message")} label="Anything you would like us to know? (optional)" error={err.message}>
-        <textarea id={id("message")} name="message" rows={3} defaultValue={val.message} aria-invalid={!!err.message} aria-describedby={describe("message")} className={inputCls(!!err.message)} />
+      <Field id={id("message")} label="Your message" error={err.message}>
+        <textarea id={id("message")} name="message" rows={3} placeholder="Message (optional)" defaultValue={val.message} aria-invalid={!!err.message} aria-describedby={describe("message")} className={inputCls(!!err.message)} />
       </Field>
 
       <div>
         <label className="flex cursor-pointer items-start gap-3">
           <input type="checkbox" name="consent" required defaultChecked={val.consent === "on"} aria-invalid={!!err.consent} aria-describedby={describe("consent")} className="mt-1 size-6 shrink-0 accent-[var(--color-green-700)]" />
-          <span>
-            I agree that Shri Health may call me about this request. My details are used only for this, as explained in the{" "}
+          <span className="text-ink-soft">
+            I agree that Shri Health may call me about this request, as explained in the{" "}
             <a href="/privacy" className="link">
               privacy policy
             </a>
@@ -146,8 +142,8 @@ export function EnquiryForm({ source }: { source: string }) {
         {err.consent && <ErrorText id={`${id("consent")}-error`}>{err.consent}</ErrorText>}
       </div>
 
-      <Button type="submit" size="lg" disabled={pending} className="w-full">
-        {pending ? "Sending your request…" : "Request a call back"}
+      <Button type="submit" size="lg" arrow disabled={pending} className="mt-2 w-full">
+        {pending ? "Sending your request…" : "Send request"}
       </Button>
     </form>
   );
@@ -155,16 +151,16 @@ export function EnquiryForm({ source }: { source: string }) {
 
 function inputCls(invalid: boolean) {
   return cn(
-    "block w-full min-h-14 rounded-md border bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted transition-colors",
-    "hover:border-ink-muted focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-100",
-    invalid ? "border-alert" : "border-line-strong",
+    "block w-full min-h-14 rounded-sm border bg-surface px-5 py-3 text-base text-ink placeholder:text-ink-muted/80 transition-colors",
+    "hover:border-line-strong focus:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-50",
+    invalid ? "border-alert" : "border-line",
   );
 }
 
 function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className="type-label text-green-700">
         {label}
       </label>
       {hint && (
@@ -172,7 +168,7 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
           {hint}
         </p>
       )}
-      <div className="mt-2">{children}</div>
+      <div className="mt-2.5">{children}</div>
       {error && <ErrorText id={`${id}-error`}>{error}</ErrorText>}
     </div>
   );

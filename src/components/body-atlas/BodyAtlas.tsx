@@ -91,7 +91,7 @@ export function BodyAtlas() {
   };
 
   return (
-    <section ref={section} id="body-atlas" aria-labelledby="atlas-heading" className="scroll-mt-20 px-3 py-3">
+    <section ref={section} id="body-atlas" aria-labelledby="atlas-heading" className="relative z-30 -mt-10 scroll-mt-20 rounded-t-lg bg-ivory px-3 pb-3 pt-3 shadow-[0_-24px_48px_-32px_rgb(18_24_22/0.25)] sm:px-6 lg:px-10 lg:pt-10">
       <div className="mx-auto max-w-[90rem] overflow-hidden rounded-lg bg-lab text-white">
         <div className="flex flex-col gap-8 px-6 pb-8 pt-16 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:pt-20">
           <div className="max-w-2xl">

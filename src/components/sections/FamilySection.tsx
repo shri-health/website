@@ -32,7 +32,7 @@ export function FamilySection() {
             </div>
           ))}
         </div>
-        <ButtonLink href="/contact#enquiry" size="lg" variant="light" className="mt-14">
+        <ButtonLink href="/contact#enquiry" size="lg" variant="soft" className="mt-14">
           Talk to us about your parents
         </ButtonLink>
       </div>

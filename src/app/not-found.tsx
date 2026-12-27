@@ -14,7 +14,7 @@ export default function NotFound() {
           <ButtonLink href="/" size="lg">
             Go to the home page
           </ButtonLink>
-          <ButtonLink href={site.contact.phoneHref} size="lg" variant="secondary">
+          <ButtonLink href={site.contact.phoneHref} size="lg" variant="soft">
             Call {site.contact.phoneDisplay}
           </ButtonLink>
         </div>

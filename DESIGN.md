@@ -9,7 +9,11 @@ rewritten for a marketing website (no personal reports, no uploads, no login).
 - Personality: calm, kind, trustworthy, quietly premium. Never clinical-cold, never cute.
 - Brand inputs (the only things taken from the client's prototype): **logo**, **logo gold `#C49A45`**, **brand green `#0F4C49`**.
 
-## Aesthetic family
+## Current layout
+The home page follows the Dantora template (getlayers.ai): ink-in-water helix hero, picture trail, sideways services rail,
+riding blocks, team rail, call-back card. See WEBSITE_GUIDE.md §4.
+
+## Aesthetic family (earlier references)
 Warm editorial × living 3D storybook.
 - Style references (latest): fitosauna.com (grotesk, hairline grid, numbered rows, giant footer wordmark),
   kznostudio.com (giant kinetic type, dotted sphere, preloader), humanisedigital.com (particles, preloader),
@@ -29,7 +33,7 @@ Warm editorial × living 3D storybook.
 | Accent | Logo gold `#C49A45` (decorative; gold text uses `#7A5A1C`) |
 | Lab (Body Atlas only) | Midnight green `#06201E`, scanner mint `#7FE3CF` |
 
-- **Headings:** Schibsted Grotesk 500, very tight tracking; Newsreader italic for a single accent phrase. Sentence case.
+- **Type:** Google Sans everywhere (headings 400, light and large). Sentence case. Eyebrows: small green uppercase.
 - **Body and UI:** Geist, 17–18px body, never below 15px.
 - Radius: panels 28px, cards 20px, inputs 14px, buttons pill.
 - Shadows: one soft lift for floating UI chips only.

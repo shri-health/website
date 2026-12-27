@@ -91,38 +91,35 @@ looks like a template, rethink it.
 
 ---
 
-## 4. Motion system: one idea per section
+## 4. Home page: Dantora layout
 
-The client wants **each section to feel different**. Never reuse a section's signature effect elsewhere.
+The home page is modelled on the **Dantora** template (getlayers.ai, Health / Science): "a medical clinic
+told through ink in water". Keep this structure; restyle content, never the pattern.
 
-| Section | Component | Effect |
+| Block | Component | Behaviour |
 |---|---|---|
-| Hero | `sections/HomeHero` | Still on purpose: giant grotesk type, stats, example health card, services ribbon (marquee) |
-| Vision | `sections/StorySections` → `Vision` | Quote lights up word by word on scroll |
-| Problem | `Problems` | Hairline rows fill dark on hover/focus |
-| Solution + process | `SolutionProcess` | Gold line draws through the three steps on scroll |
-| Body Atlas | `body-atlas/BodyAtlas` | Interactive translucent 3D body; organ/menu click flies camera; guided tour; read aloud |
-| Cadence | `Cadence` | Day 7 → Day 365 tabs with sliding indicator; checks rise in |
-| Wristband | `band/BandShowcase` | Pinned: 3D band on a wrist turns, giant type slides behind, callouts arrive |
-| Features | `Features` | Bento grid, cursor spotlight + tilt per tile |
-| How care connects | `sections/CareFlow` | Living system diagram with flowing dashed paths; hover/tap nodes |
-| Comparison | `sections/Comparison` | Table; Shri Health column highlighted |
-| Plans | `sections/PlansSection` | Sliding pill switch, cards re-deal, prices count up, spotlight |
-| Care team | `sections/CareOrbit` | 2D-canvas dotted sphere; team labels orbit; drag to spin |
-| Families | `sections/FamilySection` | Quote lights up word by word, halftone halo |
-| FAQ / App / Enquiry | `FaqList`, `AppDownload`, `EnquirySection` | Grid-row accordion; tilting phone with floating notes; form |
+| Hero | `home/Hero.tsx` + `home/Helix*.tsx` | Rounded-bottom mint panel; particle double helix that sheds ink plumes on a noise field and parts around the cursor; pictures trail the pointer; chips + "trust" line + two pills |
+| Why | `home/Blocks.tsx` → `Why` | Centred statement; paragraph un-blurs word by word on scroll |
+| Services | `ServicesRail` | Pins and scrubs sideways under scroll (desktop); swipe on phones. Cards: butter / green / ink / image, numbered, circle arrow |
+| Media panel | `body-atlas/BodyAtlas` | Our interactive 3D Body Atlas in place of Dantora's full-width photo |
+| About | `About` | 2×2 numbers with left rules; statement words darken on scroll; two pills |
+| Team | `TeamRail` | Green intro card + role cards; drag/scroll rail with progress line |
+| Plans | `sections/PlansSection` | Switch, spotlight cards |
+| Contact | `home/ContactBlock.tsx` | Helix behind the heading; white "Request a call back" card (`forms/EnquiryForm`) |
 
-Global: first-visit **preloader** (`layout/Preloader.tsx`, once per session, skipped for reduced motion),
-**fullscreen menu** (`layout/MenuOverlay.tsx`), giant wordmark footer.
+Every block after the hero uses `RideBlock` (rounded top, overlaps the previous block, lifts in as it arrives).
+Header (`layout/SiteHeader.tsx`): logo tile + nav box + "Contact us" arrow pill. Fonts: **Google Sans** everywhere.
+Colours: mint ground `ivory`, brand green `green-700`, butter `butter` (from the logo gold).
+
+### Photography (client action)
+Dantora relies on real photos. Until Shri Health supplies its own (real nurses, doctors, members), image
+slots use renders we own (`public/images/renders/`: Body Atlas and wristband stills) and brand-colour cards.
+To add photos: put WebP files in `public/images/photos/`, then set `img` on items in `src/content/home.ts`
+(`hero.trail`, `services.cards[].img`, `team.cards[].img`). Use only photos you own or have licensed; credit
+CC images on `/credits`.
 
 Primitives in `components/motion/`: `RevealText`, `Magnetic`, `SpotlightCard`, `Marquee`, `ScrollWords`.
-Import GSAP **only** from `@/components/motion/gsap` (plugins registered once).
-Lenis drives GSAP's ticker (`layout/SmoothScroll.tsx`), so ScrollTrigger stays in sync.
-
-**Every animation must respect `prefers-reduced-motion`** (`prefersReducedMotion()` or
-`gsap.matchMedia`) and show its finished state instead.
-
----
+Import GSAP only from `@/components/motion/gsap`. Every animation respects `prefers-reduced-motion`.
 
 ## 5. 3D architecture
 
