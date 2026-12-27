@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Shri Health design tokens. Source of truth: DESIGN.md.
+   Brand inputs: logo gold #C49A45 and brand green #0F4C49.
+   ========================================================================== */
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-ivory: #f7f4ec;
+  --color-ivory-2: #efeadd;
+  --color-surface: #ffffff;
+  --color-line: #e6e0d2;
+  --color-line-strong: #cfc7b5;
+  --color-ink: #15201e;
+  --color-ink-soft: #4e5956;
+  --color-ink-muted: #6a7471;
+
+  --color-green-50: #eef5f3;
+  --color-green-100: #dceae6;
+  --color-green-300: #8fb8b0;
+  --color-green-600: #17605b;
+  --color-green-700: #0f4c49;
+  --color-green-800: #0b3a37;
+  --color-green-900: #082a28;
+
+  --color-gold-100: #f3e7cc;
+  --color-gold-300: #e0c58d;
+  --color-gold-500: #c49a45;
+  --color-gold-700: #7a5a1c;
+
+  /* Body Atlas lab */
+  --color-lab: #06201e;
+  --color-lab-2: #0b2d2a;
+  --color-scan: #7fe3cf;
+  --color-amber: #f2a65a;
+
+  --color-alert: #a3352b;
+  --color-alert-bg: #fbecea;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
+
+  --radius-sm: 0.875rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+
+  --shadow-chip: 0 1px 1px rgb(21 32 30 / 0.04), 0 12px 32px -12px rgb(21 32 30 / 0.22);
+  --shadow-panel: 0 1px 2px rgb(21 32 30 / 0.04), 0 30px 60px -30px rgb(21 32 30 / 0.25);
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-gold-100);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Editorial serif headings */
+@utility type-hero {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+@utility type-h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+@utility type-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+@utility link {
+  color: var(--color-green-700);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@utility measure {
+  max-width: 36rem;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Dashes travel along a path, toward its end */
+@keyframes flow {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
