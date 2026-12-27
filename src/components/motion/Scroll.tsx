@@ -54,87 +54,62 @@ export function ImageReveal({ src, alt, className, imgClassName, position, sizes
   );
 }
 
-/**
- * Steps with a line that draws itself as you scroll; each step lights up as
- * the line reaches it, and a pinned photo beside the list changes to match.
- */
-export function StepTimeline({ steps }: { steps: { title: string; body: string; img: string; alt: string; position?: string }[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useGSAP(
-    () => {
-      const root = ref.current!;
-      const line = root.querySelector<HTMLElement>("[data-line]");
-      const items = root.querySelectorAll<HTMLElement>("[data-step]");
-      const photos = root.querySelectorAll<HTMLElement>("[data-photo]");
-      const set = (active: number) => {
-        items.forEach((el, i) => el.toggleAttribute("data-on", i <= active));
-        photos.forEach((el, i) => {
-          el.style.opacity = i === active ? "1" : "0";
-          el.style.transform = i === active ? "scale(1)" : "scale(1.06)";
-        });
-      };
-      if (prefersReducedMotion()) {
-        set(steps.length - 1);
-        if (line) line.style.transform = "scaleY(1)";
-        return;
-      }
-      set(0);
-      gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: root.querySelector("[data-list]"), start: "top 60%", end: "bottom 60%", scrub: true } });
-      items.forEach((el, i) => gsap.timeline({ scrollTrigger: { trigger: el, start: "top 60%", end: "bottom 60%", onEnter: () => set(i), onEnterBack: () => set(i) } }));
-    },
-    { scope: ref },
-  );
-  return (
-    <div ref={ref} className="mt-16 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-      <ol data-list className="relative">
-        <span aria-hidden className="absolute bottom-6 left-[1.35rem] top-6 w-px bg-line" />
-        <span aria-hidden data-line className="absolute bottom-6 left-[1.35rem] top-6 w-px origin-top bg-green-700" />
-        {steps.map((s, i) => (
-          <li key={s.title} data-step className="group relative flex gap-7 pb-16 last:pb-0 lg:min-h-[13rem]">
-            <span className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-lg tabular-nums text-ink-muted transition-colors duration-500 group-data-[on]:border-green-700 group-data-[on]:bg-green-700 group-data-[on]:text-white">
-              {i + 1}
-            </span>
-            <div className="pt-1.5 opacity-45 transition-opacity duration-500 group-data-[on]:opacity-100">
-              <h3 className="type-h3">{s.title}</h3>
-              <p className="mt-2 max-w-sm text-lg text-ink-soft">{s.body}</p>
-              <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-md lg:hidden">
-                <Image src={s.img} alt={s.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: s.position ?? "center" }} />
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div className="hidden lg:block">
-        <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-lg bg-ivory-2">
-          {steps.map((s) => (
-            <Image key={s.img} data-photo src={s.img} alt={s.alt} fill sizes="45vw" className="object-cover transition-[opacity,transform] duration-700 ease-out" style={{ objectPosition: s.position ?? "center", opacity: 0 }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+type Step = { title: string; body: string; points: string[]; img?: string; alt: string; position?: string };
 
-/** A heart-rate trace that draws itself across as it scrolls into view, then keeps a soft pulse. */
-export function PulseLine({ className }: { className?: string }) {
-  const ref = useRef<SVGSVGElement>(null);
+const deck = [
+  "bg-ivory-2 text-ink",
+  "bg-green-800 text-white",
+  "bg-butter text-ink",
+  "bg-surface text-ink border border-line",
+];
+
+/**
+ * Steps as a deck of cards: each card pins near the top while the next one
+ * slides up over it; the card underneath shrinks and dims a little.
+ */
+export function StackSteps({ steps }: { steps: Step[] }) {
+  const ref = useRef<HTMLOListElement>(null);
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      const path = ref.current!.querySelector<SVGPathElement>("[data-trace]")!;
-      const len = path.getTotalLength();
-      gsap.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", scrollTrigger: { trigger: ref.current, start: "top 80%", once: true } });
-      gsap.to(ref.current!.querySelector("[data-dot]"), { scale: 1.8, opacity: 0, transformOrigin: "center", duration: 1.1, repeat: -1, ease: "power1.out" });
+      const cards = ref.current!.querySelectorAll<HTMLElement>("[data-card]");
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        gsap.to(card.querySelector("[data-face]"), { scale: 0.93, filter: "brightness(0.82)", ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true } });
+      });
     },
     { scope: ref },
   );
   return (
-    <svg ref={ref} viewBox="0 0 600 160" className={cn("w-full", className)} fill="none" aria-hidden>
-      <path d="M0 80h600" stroke="currentColor" strokeOpacity=".12" />
-      <path data-trace d="M0 80h120l14-22 12 22h40l10-60 16 118 14-58h50l12-16 12 16h60l10-60 16 118 14-58h50l12-16 12 16h96" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="600" cy="80" r="5" fill="currentColor" />
-      <circle data-dot cx="600" cy="80" r="5" fill="currentColor" />
-    </svg>
+    <ol ref={ref} className="mt-16">
+      {steps.map((s, i) => (
+        <li key={s.title} data-card className="sticky mb-6 last:mb-0" style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}>
+          <div data-face className={cn("grid origin-top overflow-hidden rounded-lg lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
+            <div className="flex flex-col p-8 sm:p-12">
+              <span className={cn("text-[5rem] leading-none tracking-[-0.05em] lg:text-[7rem]", i === 1 ? "text-white/25" : "text-green-700/20")}>{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-6 text-[clamp(1.8rem,1.3rem+1.4vw,2.6rem)] leading-tight tracking-[-0.02em] lg:mt-auto">{s.title}</h3>
+              <p className={cn("mt-3 max-w-md text-lg", i === 1 ? "text-white/75" : "text-ink-soft")}>{s.body}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {s.points.map((pt) => (
+                  <li key={pt} className={cn("rounded-full px-4 py-2 text-[0.95rem]", i === 1 ? "bg-white/10" : "bg-white/70 shadow-[inset_0_0_0_1px_var(--color-line)]")}>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {s.img ? (
+              <div className="relative min-h-[16rem] lg:min-h-0">
+                <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: s.position ?? "center" }} />
+              </div>
+            ) : (
+              // Until the step's photo is added: a quiet tinted panel instead of a broken image.
+              <div aria-hidden className={cn("hidden lg:block", i === 1 ? "bg-green-700" : "bg-green-700/[0.06]")} />
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 

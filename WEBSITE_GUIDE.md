@@ -230,8 +230,8 @@ Pick the piece that fits the content; don't put the same fade on everything. All
 
 - `Stagger` — children marked `data-stagger` rise in one after another (FAQ, belief cards, care team, lists).
 - `ImageReveal` — photo unveiled by a rising mask, then gentle parallax (`drift`); `radius` must match the container's corners.
-- `StepTimeline` — How it works "Getting started": scroll-drawn line, steps light up, pinned photo swaps per step (inline photos on mobile).
-- `PulseLine` — heart-rate trace that draws itself (band section).
+- `StackSteps` — How it works "Getting started": a deck of sticky cards; each new step slides over the last, which shrinks and dims. Photos come from `photo("step-call" | "step-nurse" | "step-measure" | "step-plan")`; a missing photo shows a tinted panel.
+- `BandFeature` (sections) — the health band: wrist photo (`band-wrist`) with floating readings, four tracked features and supported smartwatches. Falls back to a green panel without the photo.
 - `YearBuild` — the year-of-care chart builds row by row (`data-row`, `data-bar`, `data-mark`).
 - `PageHero` photos settle from a slight zoom and the text rises in (CSS keyframes `herozoom`, `heroup`).
 - Plans cards deal in (and prices count up) only once scrolled into view.

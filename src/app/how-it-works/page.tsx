@@ -1,4 +1,3 @@
-import { supportedWatches } from "@/content/care";
 import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -6,8 +5,9 @@ import { AppDownload } from "@/components/sections/AppDownload";
 import { CareTeam } from "@/components/sections/CareTeam";
 import { PageHero } from "@/components/sections/PageHero";
 import { YearAtAGlance } from "@/components/sections/YearAtAGlance";
-import { heroPhoto } from "@/lib/photos";
-import { ImageReveal, PulseLine, Stagger, StepTimeline } from "@/components/motion/Scroll";
+import { heroPhoto, photo } from "@/lib/photos";
+import { ImageReveal, Stagger, StackSteps } from "@/components/motion/Scroll";
+import { BandFeature } from "@/components/sections/BandFeature";
 
 export const metadata = pageMetadata({
   title: "How it works",
@@ -17,13 +17,14 @@ export const metadata = pageMetadata({
 });
 
 const gettingStarted = [
-  { title: "Call us", body: "A Health Manager books your first visit.", img: "/images/photos/hero-contact.webp", alt: "A care coordinator on a call", position: "70% 30%" },
-  { title: "A nurse visits", body: "Your history, medicines and reports, noted at home.", img: "/images/photos/nurse-visit.webp", alt: "A nurse checking an older man’s blood pressure at home" },
-  { title: "We measure", body: "Vitals and blood tests set your baseline.", img: "/images/photos/lab-test.webp", alt: "A blood sample being taken at home", position: "40% center" },
-  { title: "Your plan begins", body: "Your doctor writes it; regular care starts.", img: "/images/photos/doctor-consult.webp", alt: "A doctor reassuring an older woman" },
+  { title: "Call us", body: "Tell us about yourself or your parent. A Health Manager books your first visit.", points: ["Free first call", "24 hours a day"], img: photo("step-call"), alt: "A care coordinator taking a call" },
+  { title: "A nurse visits", body: "Your history, medicines and old reports, noted calmly at home.", points: ["At your home", "About an hour"], img: photo("step-nurse"), alt: "A nurse visiting an older person at home" },
+  { title: "We measure", body: "Vitals and blood tests give your doctor a clear starting point.", points: ["Blood pressure", "Sugar", "Blood tests"], img: photo("step-measure"), alt: "A nurse measuring blood pressure" },
+  { title: "Your plan begins", body: "Your doctor writes your plan, and regular care starts.", points: ["Doctor-led plan", "Band connected"], img: photo("step-plan"), alt: "A doctor talking with an older patient" },
 ];
 
 export default function HowItWorksPage() {
+  const hospital = photo("hospital-help");
   return (
     <>
       <PageHero
@@ -36,56 +37,21 @@ export default function HowItWorksPage() {
 
       <Section tone="surface" labelledBy="start-heading">
         <SectionHeading id="start-heading" title="Getting started" intro="Four steps, all at home." />
-        <StepTimeline steps={gettingStarted} />
+        <StackSteps steps={gettingStarted} />
       </Section>
-
 
       <YearAtAGlance />
 
       <Section labelledBy="watch-heading">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-24">
-          <Stagger>
-            <h2 data-stagger id="watch-heading" className="type-h2">
-              About the health band
-            </h2>
-            <p data-stagger className="measure mt-6 text-lg text-ink-soft">
-              A screenless wristband that records heart rate, sleep and activity. Your Health Manager reviews it every week. Already
-              have a smartwatch? We connect with {supportedWatches.slice(0, -1).join(", ")} and {supportedWatches.at(-1)}.
-            </p>
-          </Stagger>
-          <div className="rounded-lg bg-green-900 p-8 text-scan sm:p-10">
-            <div className="flex items-center justify-between text-white">
-              <span className="text-sm text-white/60">Resting heart rate</span>
-              <span className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm">
-                <span className="size-1.5 animate-pulse rounded-full bg-scan" /> Live from the band
-              </span>
-            </div>
-            <p className="mt-3 text-5xl tracking-[-0.03em] text-white tabular-nums">
-              72 <span className="text-xl text-white/60">bpm</span>
-            </p>
-            <PulseLine className="mt-8" />
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 text-white">
-              {[
-                ["Sleep", "7 h 10 m"],
-                ["Oxygen", "98%"],
-                ["Steps", "4,210"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-sm text-white/55">{k}</dt>
-                  <dd className="mt-1 text-xl tabular-nums">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+        <BandFeature img={photo("band-wrist")} alt="A health band worn on the wrist" />
       </Section>
 
       <CareTeam />
 
       <Section tone="surface" labelledBy="hospital-heading">
-        <div className="grid items-center gap-10 overflow-hidden rounded-lg bg-ivory-2 lg:grid-cols-2">
-          <ImageReveal src="/images/photos/checkup.webp" alt="A nurse checking an older man’s blood pressure with his wife beside him" className="aspect-[4/3] rounded-none lg:aspect-auto lg:h-full lg:min-h-[28rem]" radius="0rem" />
-          <Stagger className="px-6 pb-12 sm:px-12 lg:py-14 lg:pl-4 lg:pr-16">
+        <div className={`grid items-center gap-10 overflow-hidden rounded-lg bg-ivory-2 ${hospital ? "lg:grid-cols-2" : ""}`}>
+          {hospital && <ImageReveal src={hospital} alt="A care team member helping an older patient" className="aspect-[4/3] rounded-none lg:aspect-auto lg:h-full lg:min-h-[28rem]" radius="0rem" />}
+          <Stagger className={hospital ? "px-6 pb-12 sm:px-12 lg:py-14 lg:pl-4 lg:pr-16" : "px-6 py-12 sm:px-12 lg:py-16"}>
             <h2 data-stagger id="hospital-heading" className="type-h2">
               When a hospital is needed, you won’t be handling it alone
             </h2>
