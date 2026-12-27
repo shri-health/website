@@ -7,6 +7,7 @@ import { AppDownload } from "@/components/sections/AppDownload";
 import { CareTeam } from "@/components/sections/CareTeam";
 import { PageHero } from "@/components/sections/PageHero";
 import { YearAtAGlance } from "@/components/sections/YearAtAGlance";
+import { heroPhoto } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "How it works",
@@ -28,6 +29,7 @@ export default function HowItWorksPage() {
       <PageHero
         crumb="How it works"
         path="/how-it-works"
+        image={heroPhoto("how-it-works", "A nurse checking an older man’s blood pressure at home")}
         title="How we look after you, step by step"
         intro="From the first phone call to the yearly check-up: what happens, who does it, and what you receive."
       />

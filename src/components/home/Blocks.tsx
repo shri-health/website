@@ -59,14 +59,16 @@ export function Why() {
             </span>
           ))}
         </p>
-        <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-3">
-          {why.photos.map((p) => (
-            <li key={p.src} className="overflow-hidden rounded-md bg-ivory-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={p.alt} loading="lazy" className={cn("aspect-[4/5] h-full w-full object-cover", p.top && "object-top")} />
-            </li>
-          ))}
-        </ul>
+        {why.photos.length > 0 && (
+          <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-3">
+            {why.photos.map((p) => (
+              <li key={p.src} className="overflow-hidden rounded-md bg-ivory-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt={p.alt} loading="lazy" className={cn("aspect-[4/5] h-full w-full object-cover", p.top && "object-top")} />
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href="#team" size="lg">
             Our care team

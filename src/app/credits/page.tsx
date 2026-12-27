@@ -28,14 +28,16 @@ function CreditList({ items }: { items: (ModelCredit | PhotoCredit)[] }) {
 export default function CreditsPage() {
   return (
     <>
-      <PageHero crumb="Credits" path="/credits" title="Image and 3D model credits" intro="Some photographs and the 3D anatomy on this site are openly licensed work by other people. Thank you to their creators." />
+      <PageHero crumb="Credits" path="/credits" title="Image and 3D model credits" intro="Some of the images and the 3D anatomy on this site are openly licensed work by other people. Thank you to their creators." />
       <Section tone="surface">
-        <h2 className="type-h3">Photographs</h2>
-        <CreditList items={photoCredits} />
-        <p className="mt-6 text-ink-soft">
-          Used under Creative Commons licences (CC BY and CC BY-SA, versions as listed) and resized for the web. People shown are not Shri Health members or staff.
-        </p>
-        <h2 className="type-h3 mt-16">3D models</h2>
+        {photoCredits.length > 0 && (
+          <>
+            <h2 className="type-h3">Photographs</h2>
+            <CreditList items={photoCredits} />
+            <p className="mb-16 mt-6 text-ink-soft">Used under the licences listed and resized for the web. People shown are not Shri Health members or staff.</p>
+          </>
+        )}
+        <h2 className="type-h3">3D models</h2>
         <CreditList items={modelCredits} />
         <p className="mt-6 text-ink-soft">
           CC-BY 3.0 models are used under the Creative Commons Attribution 3.0 licence, sourced through poly.pizza. The health band is modelled in code by Shri Health.

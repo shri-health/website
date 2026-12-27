@@ -4,6 +4,8 @@ import { pageMetadata } from "@/lib/seo";
 import { AppDownload } from "@/components/sections/AppDownload";
 import { EnquirySection } from "@/components/sections/EnquirySection";
 import { FaqList } from "@/components/sections/FaqList";
+import { PageHero } from "@/components/sections/PageHero";
+import { heroPhoto } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Contact us",
@@ -14,7 +16,14 @@ export const metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <>
-      <EnquirySection source="contact" headingLevel="h1" title="Talk to a Health Manager" className="!pt-36 lg:!pt-44" />
+      <PageHero
+        crumb="Contact us"
+        path="/contact"
+        title="Talk to a Health Manager"
+        intro="Health Managers answer 24 hours a day. Call us, or leave your number and we will call you back."
+        image={heroPhoto("contact", "A care coordinator smiling while on a phone call")}
+      />
+      <EnquirySection source="contact" />
       <FaqList faqs={faqs.filter((f) => /emergency|areas|hospital|smartphone/i.test(f.q))} title="Before you call" />
       <AppDownload />
     </>

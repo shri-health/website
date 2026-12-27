@@ -216,6 +216,9 @@ service area, whether the band is included in the price, and a legal review of `
 
 ## Photographs
 
-- Openly licensed photos live in `public/images/photos/` (WebP, ≤1400px), found through Openverse and Wikimedia Commons. Every one is listed in `content/credits.ts` → `photoCredits` and shown on `/credits`. **Add a credit for every new photo.**
-- Unsplash/Pexels block automated downloads: use their official APIs with a key, or client-supplied photos. Replace these with real Shri Health photos (with consent) as soon as they exist.
+- All photos live in `public/images/photos/`. Any of .webp/.jpg/.png/.avif works; next/image resizes them.
+- **Page heroes are automatic:** `hero-about`, `hero-how-it-works`, `hero-plans`, `hero-contact`. `lib/photos.ts` → `heroPhoto()` checks at build time whether the file exists; if it does, `PageHero` shows it full-bleed behind a green scrim with white text, otherwise the plain ivory hero. Tune framing with the `position` argument (CSS object-position).
+- **Home slots are wired by hand** in `content/home.ts`: `why.photos` (row of three, hidden when empty), `services.cards[].img` (set `tone: "image"`), `team.cards[].img`.
+- Credit anything whose licence needs it in `content/credits.ts` → `photoCredits` (Pexels: none needed; Unsplash: photographer credit appreciated). The /credits Photographs block hides when empty.
+- The earlier Openverse/Wikimedia photos were removed as not professional enough. Unsplash/Pexels block automated downloads, so photos are added by hand (or via their official APIs with a key).
 - The founder's name was removed from the site at client request (About page, `site.ts`, JSON-LD).

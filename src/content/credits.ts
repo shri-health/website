@@ -14,21 +14,9 @@ export const modelCredits: ModelCredit[] = [
 ];
 
 /**
- * Openly licensed photographs (Flickr and Wikimedia Commons, found through
- * Openverse). Resized to WebP in public/images/photos; originals unchanged
- * otherwise. Credit is required by every licence here; BY-SA photos are shared
- * under the same licence.
+ * Photographs that need credit (e.g. Unsplash, CC-BY). Pexels and owned photos
+ * need none. The Photographs block on /credits hides itself when this is empty.
  */
 export type PhotoCredit = { file: string; title: string; author: string; license: string; source: string };
 
-export const photoCredits: PhotoCredit[] = [
-  { file: "nurse-bp-home.webp", title: "Amma's Physiotherapy", author: "mynameisharsha", license: "CC BY-SA 2.0", source: "https://www.flickr.com/photos/27526538@N07/2936899132" },
-  { file: "carer-bp-floor.webp", title: "Amma's Physiotherapy", author: "mynameisharsha", license: "CC BY-SA 2.0", source: "https://www.flickr.com/photos/27526538@N07/2936897126" },
-  { file: "doctor-consult.webp", title: "Physiotherapy Round 1 (30)", author: "mynameisharsha", license: "CC BY-SA 2.0", source: "https://www.flickr.com/photos/27526538@N07/2920516662" },
-  { file: "physio-elderly.webp", title: "Physiotherapy Round 1 (5)", author: "mynameisharsha", license: "CC BY-SA 2.0", source: "https://www.flickr.com/photos/27526538@N07/2920517874" },
-  { file: "lab-tubes.webp", title: "IMG_9038", author: "Neeta Lind", license: "CC BY 2.0", source: "https://www.flickr.com/photos/71132408@N00/3572379176" },
-  { file: "lab-india.webp", title: "Clinical Pathology Blood Testing Laboratory in Navi Mumbai, India", author: "Goleisureintl", license: "CC BY 4.0", source: "https://commons.wikimedia.org/w/index.php?curid=192821214" },
-  { file: "elderly-couple.webp", title: "My grandmother and grandmother are sitting", author: "Sudip sarkar", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:My_grandmother_and_grandmother_are_sitting.jpg" },
-  { file: "elderly-woman.webp", title: "Indian grandmother", author: "PlaneMad", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Indian_grandmother.jpg" },
-  { file: "grandson-selfie.webp", title: "Rajasthani culture", author: "Dushyant mehta", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Rajasthani_culture.jpg" },
-];
+export const photoCredits: PhotoCredit[] = [];

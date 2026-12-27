@@ -7,6 +7,7 @@ import { EnquirySection } from "@/components/sections/EnquirySection";
 import { FaqList } from "@/components/sections/FaqList";
 import { PageHero } from "@/components/sections/PageHero";
 import { PlansSection } from "@/components/sections/PlansSection";
+import { heroPhoto } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Plans and prices",
@@ -23,6 +24,7 @@ export default function PlansPage() {
       <PageHero
         crumb="Plans and prices"
         path="/plans"
+        image={heroPhoto("plans", "A daughter and her elderly mother looking at a tablet together")}
         title="Plans and prices"
         intro="Every plan includes your own Health Manager, three nurse visits at home each month, a medicine review every 10 days and a connected health band. Choose how much doctor and specialist time you want."
       />
