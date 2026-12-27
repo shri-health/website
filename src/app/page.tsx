@@ -1,10 +1,10 @@
 import { site } from "@/config/site";
 import { formatRupees, lowestPlan } from "@/content/plans";
 import { pageMetadata } from "@/lib/seo";
-import { BodyAtlas } from "@/components/body-atlas/BodyAtlas";
 import { About, RideBlock, ServicesRail, TeamRail, Why } from "@/components/home/Blocks";
 import { ContactBlock } from "@/components/home/ContactBlock";
 import { Hero } from "@/components/home/Hero";
+import { VitalsStory } from "@/components/vitals/VitalsStory";
 import { PlansSection } from "@/components/sections/PlansSection";
 
 export const metadata = pageMetadata({
@@ -14,8 +14,9 @@ export const metadata = pageMetadata({
 
 /*
  * Layout follows the Dantora template (getlayers.ai): ink-helix hero with a
- * picture trail → centred "why" with blur-in words → services rail that
- * scrubs sideways → full-width media panel (our Body Atlas) → about with
+ * centred "why" with blur-in words → the band and app story (pinned 3D: wrist →
+ * measures → change in the body → signal → action) → "what more we provide" rail that
+ * scrubs sideways → about with
  * numbers and a darkening statement → care team rail → plans → contact over
  * the helix. Every block rides up over the one before it.
  */
@@ -24,8 +25,8 @@ export default function HomePage() {
     <>
       <Hero />
       <Why />
+      <VitalsStory />
       <ServicesRail />
-      <BodyAtlas />
       <About />
       <TeamRail />
       <RideBlock className="z-[60] bg-surface" labelledBy="plans-heading">

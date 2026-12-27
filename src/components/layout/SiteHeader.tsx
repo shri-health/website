@@ -35,7 +35,7 @@ export function SiteHeader() {
             </Link>
             <nav aria-label="Main" className="hidden items-center rounded-sm bg-surface px-3 shadow-[0_1px_2px_rgb(18_24_22/0.04)] lg:flex">
               <ul className="flex items-center">
-                {[{ label: "Home", href: "/" }, ...mainNav.filter((n) => n.href !== "/contact" && n.href !== "/#body-atlas")].map((item) => (
+                {[{ label: "Home", href: "/" }, ...mainNav.filter((n) => n.href !== "/contact")].map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={cn("block rounded-full px-4 py-2 text-[1.0625rem] transition-colors hover:text-green-700", pathname === item.href ? "text-green-700" : "text-ink")}>
                       {item.label}

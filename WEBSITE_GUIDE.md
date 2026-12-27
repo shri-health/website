@@ -98,7 +98,7 @@ told through ink in water". Keep this structure; restyle content, never the patt
 
 | Block | Component | Behaviour |
 |---|---|---|
-| Hero | `home/Hero.tsx` + `home/Helix*.tsx` | Rounded-bottom mint panel; particle double helix that sheds ink plumes on a noise field and parts around the cursor; pictures trail the pointer; chips + "trust" line + two pills |
+| Hero | `home/Hero.tsx` + `home/Helix*.tsx` | Rounded-bottom mint panel; particle double helix that sheds ink plumes on a noise field and parts around the cursor (no picture trail: removed at client request); chips + "trust" line + two pills |
 | Why | `home/Blocks.tsx` → `Why` | Centred statement; paragraph un-blurs word by word on scroll |
 | Services | `ServicesRail` | Pins and scrubs sideways under scroll (desktop); swipe on phones. Cards: butter / green / ink / image, numbered, circle arrow |
 | Media panel | `body-atlas/BodyAtlas` | Our interactive 3D Body Atlas in place of Dantora's full-width photo |
@@ -115,7 +115,7 @@ Colours: mint ground `ivory`, brand green `green-700`, butter `butter` (from the
 Dantora relies on real photos. Until Shri Health supplies its own (real nurses, doctors, members), image
 slots use renders we own (`public/images/renders/`: Body Atlas and wristband stills) and brand-colour cards.
 To add photos: put WebP files in `public/images/photos/`, then set `img` on items in `src/content/home.ts`
-(`hero.trail`, `services.cards[].img`, `team.cards[].img`). Use only photos you own or have licensed; credit
+(`services.cards[].img`, `team.cards[].img`). Use only photos you own or have licensed; credit
 CC images on `/credits`.
 
 Primitives in `components/motion/`: `RevealText`, `Magnetic`, `SpotlightCard`, `Marquee`, `ScrollWords`.
@@ -206,3 +206,16 @@ service area, whether the band is included in the price, and a legal review of `
 3. Use `<Label>`, `RevealText` or `type-h2`, tokens only, and reduced-motion fallbacks.
 4. Add it to `app/page.tsx` and update the order comment.
 5. `npx tsc --noEmit && npm run lint && npm run build`, then check desktop **and** a 390px phone.
+
+
+## Band and app story (replaces the Body Atlas)
+
+- `components/vitals/VitalsStory.tsx` pins for 4 screen heights and walks five stages from `content/vitals.ts`: worn on the wrist → what it measures → a change shows in the body (heart turns amber) → the band signals the app → the Health Manager acts on priority. Text (left), 3D (`VitalsScene.tsx`) and the phone mock (right) all follow the same `stage`. On mobile the phone appears from stage 3 so it never hides the band.
+- `components/vitals/BandModel.tsx` is the health band, modelled in code at real size (no open-source band was realistic enough: Poly Pizza watches are flat open straps; Poly Haven only has a retro Casio). The wrist position/direction in `VitalsScene.tsx` were measured from `body.glb` vertices.
+- The services rail that follows is now "What more Shri Health provides".
+
+## Photographs
+
+- Openly licensed photos live in `public/images/photos/` (WebP, ≤1400px), found through Openverse and Wikimedia Commons. Every one is listed in `content/credits.ts` → `photoCredits` and shown on `/credits`. **Add a credit for every new photo.**
+- Unsplash/Pexels block automated downloads: use their official APIs with a key, or client-supplied photos. Replace these with real Shri Health photos (with consent) as soon as they exist.
+- The founder's name was removed from the site at client request (About page, `site.ts`, JSON-LD).

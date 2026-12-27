@@ -13,14 +13,18 @@ export const hero = {
   body: "Nurse visits, doctor reviews, lab tests and a screenless health band, all at home, with results explained in words you actually understand.",
   trust: "Doctor-led care at home across Delhi NCR",
   chips: ["Nurse visits", "Doctor consultations", "Lab tests at home", "Health band", "Health Manager"],
-  /** Pictures that trail the cursor across the hero. */
-  trail: ["/images/renders/atlas-heart.webp", "/images/renders/band-a.webp", "/images/renders/atlas-body.webp", "/images/renders/band-b.webp", "/images/renders/atlas-lungs.webp"],
 };
 
 export const why = {
   eyebrow: "Why Shri Health",
   title: "One team, one record, all year behind you",
   body: "No running between clinics, no repeated tests, no reports nobody explains. Your nurse, doctor and Health Manager share one record of your health and decide together.",
+  /** Openly licensed photos, credited on /credits. */
+  photos: [
+    { src: "/images/photos/elderly-couple.webp", alt: "An elderly couple sitting together at home", top: false },
+    { src: "/images/photos/elderly-woman.webp", alt: "A smiling grandmother in a sari", top: true },
+    { src: "/images/photos/grandson-selfie.webp", alt: "A grandson taking a selfie with his grandmother", top: false },
+  ],
 };
 
 export type ServiceCard = {
@@ -33,16 +37,18 @@ export type ServiceCard = {
 };
 
 export const services = {
-  eyebrow: "What we do",
-  title: "Everything your health needs, at home",
-  body: "From a weekly check-in to a yearly full-body check-up: five kinds of care that cover prevention, early warning and long-term health.",
+  eyebrow: "What more Shri Health provides",
+  title: "Beyond the band: everything your health needs, at home",
+  body: "The band is how we notice. These are the people and services that act on it, all year, in your own home.",
   cards: [
     { title: "Your Health Manager", tone: "butter", links: ["Weekly check-ins", "24-hour help line", "Hospital and specialist help"] },
-    { title: "Body check-ups", tone: "image", img: "/images/renders/atlas-body.webp", alt: "Illustration of the body with heart, kidneys and lungs highlighted" },
-    { title: "Nurse visits every 10 days", tone: "green", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
-    { title: "Lab tests at home", tone: "image", img: "/images/renders/atlas-heart.webp", alt: "Illustration of the heart inside the body" },
-    { title: "Screenless health band", tone: "image", img: "/images/renders/band-a.webp", alt: "The Shri Health band worn on a wrist" },
-    { title: "A doctor every month", tone: "ink", body: "Every report read against your last one, and explained simply." },
+    { title: "Nurse visits every 10 days", tone: "image", img: "/images/photos/nurse-bp-home.webp", alt: "A carer checking on an elderly man at home", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
+    { title: "A doctor every month", tone: "image", img: "/images/photos/doctor-consult.webp", alt: "A doctor going through notes with an elderly patient", body: "Every report read against your last one, and explained simply." },
+    { title: "Lab tests at home", tone: "image", img: "/images/photos/lab-tubes.webp", alt: "Blood sample tubes ready for the lab", body: "Samples taken at home; results go to your doctor." },
+    { title: "Nutrition and fitness", tone: "butter", body: "A nutritionist and a physical trainer, monthly on most plans." },
+    { title: "Someone to talk to", tone: "green", body: "A psychologist for worry, low mood, loneliness or poor sleep." },
+    { title: "24-hour hospital help", tone: "ink", body: "The right hospital, specialist and admission when it matters." },
+    { title: "Yearly full-body check-up", tone: "image", img: "/images/photos/lab-india.webp", alt: "A technician at work in a pathology lab", body: "Heart, eyes, teeth, bones and breathing, all arranged for you." },
   ] as ServiceCard[],
 };
 
@@ -70,10 +76,10 @@ export const team = {
   title: "The people you’ll actually see, every visit.",
   cards: [
     { role: "Health Manager", does: "Your one point of contact, day and night" },
-    { role: "Nurse", does: "Visits every 10 days" },
+    { role: "Nurse", does: "Visits every 10 days", img: "/images/photos/carer-bp-floor.webp" },
     { role: "Doctor", does: "Reviews every report, monthly" },
     { role: "Nutritionist", does: "Meals planned around your health" },
-    { role: "Physical trainer", does: "Safe strength and balance" },
+    { role: "Physical trainer", does: "Safe strength and balance", img: "/images/photos/physio-elderly.webp" },
     { role: "Psychologist", does: "Someone to talk to" },
   ] as TeamCard[],
 };

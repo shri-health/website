@@ -64,9 +64,7 @@ export default function AboutPage() {
               “We don’t sell health tests. We become your personal health team.”
             </blockquote>
             <figcaption className="mt-10 border-t border-white/15 pt-6">
-              <p className="font-semibold">{site.founder.name}</p>
-              <p className="text-white/65">Founder, {site.legalName}</p>
-              <p className="mt-2 text-sm text-white/55">{site.founder.credentials}</p>
+              <p className="font-semibold">{site.legalName}</p>
             </figcaption>
           </figure>
         </div>

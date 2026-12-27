@@ -44,7 +44,6 @@ export function organizationSchema() {
     email: contact.email,
     areaServed: site.serviceArea,
     medicalSpecialty: ["PrimaryCare", "Geriatric", "PreventiveMedicine"],
-    founder: { "@type": "Person", name: site.founder.name },
     address: {
       "@type": "PostalAddress",
       streetAddress: contact.address.street || undefined,

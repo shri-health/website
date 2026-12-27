@@ -59,6 +59,14 @@ export function Why() {
             </span>
           ))}
         </p>
+        <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-3">
+          {why.photos.map((p) => (
+            <li key={p.src} className="overflow-hidden rounded-md bg-ivory-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.src} alt={p.alt} loading="lazy" className={cn("aspect-[4/5] h-full w-full object-cover", p.top && "object-top")} />
+            </li>
+          ))}
+        </ul>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href="#team" size="lg">
             Our care team
@@ -89,7 +97,7 @@ function Card({ c, i }: { c: ServiceCard; i: number }) {
   return (
     <article
       className={cn(
-        "group relative flex h-[30rem] w-[82vw] shrink-0 flex-col overflow-hidden rounded-md p-8 sm:w-[26rem] lg:h-[32rem] lg:w-[28rem]",
+        "group relative flex h-[30rem] w-[82vw] shrink-0 flex-col overflow-hidden rounded-md p-8 sm:w-[26rem] lg:h-[min(32rem,calc(100svh-22rem))] lg:min-h-[20rem] lg:w-[28rem]",
         c.tone === "butter" && "bg-butter text-ink",
         c.tone === "green" && "bg-green-700 text-white",
         c.tone === "ink" && "bg-green-900 text-white",
@@ -100,7 +108,7 @@ function Card({ c, i }: { c: ServiceCard; i: number }) {
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={c.img} alt={c.alt ?? ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45" />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/25 to-black/60" />
         </>
       )}
       <div className="relative">
@@ -146,10 +154,10 @@ export function ServicesRail() {
     { scope: root },
   );
   return (
-    <section ref={root} id="services" aria-labelledby="services-heading" className="relative z-20 -mt-10 overflow-hidden rounded-t-lg bg-ivory shadow-[0_-24px_48px_-32px_rgb(18_24_22/0.25)]">
-      <div className="mx-auto flex min-h-svh max-w-[90rem] flex-col justify-center px-4 py-24 sm:px-6 lg:px-10 lg:py-0">
+    <section ref={root} id="services" aria-labelledby="services-heading" className="relative z-30 -mt-10 overflow-hidden rounded-t-lg bg-ivory shadow-[0_-24px_48px_-32px_rgb(18_24_22/0.25)]">
+      <div className="mx-auto flex min-h-svh max-w-[90rem] flex-col justify-center px-4 py-24 sm:px-6 lg:h-svh lg:px-10 lg:pb-10 lg:pt-28">
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <h2 id="services-heading" className="type-h2 max-w-2xl">
+          <h2 id="services-heading" className="max-w-2xl text-[clamp(2rem,1.2rem+2.4vw,3.4rem)] leading-[1.05] tracking-[-0.03em]">
             {services.title}
           </h2>
           <div className="lg:pt-2">
@@ -157,7 +165,7 @@ export function ServicesRail() {
             <p className="mt-8 max-w-sm text-[1.0625rem] text-ink-soft">{services.body}</p>
           </div>
         </div>
-        <div ref={track} className="-mx-4 mt-14 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0">
+        <div ref={track} className="-mx-4 mt-14 flex lg:mt-[clamp(1.5rem,4vh,3.5rem)] lg:min-h-0 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0">
           {services.cards.map((c, i) => (
             <Card key={c.title} c={c} i={i} />
           ))}

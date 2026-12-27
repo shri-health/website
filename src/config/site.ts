@@ -34,18 +34,12 @@ export const site = {
     playStore: "https://play.google.com/store/apps/details?id=in.shrihealthcare.app", // TODO(client)
     appStore: "https://apps.apple.com/in/app/shri-health/id0000000000", // TODO(client)
   },
-
-  founder: {
-    name: "Siddhant Nagar",
-    credentials: "BA LLB (Hons.), Master’s in Public Policy (Science, Technology & Innovation), IIT Delhi",
-  },
 } as const;
 
 export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: "How it works", href: "/how-it-works" },
-  { label: "Body Atlas", href: "/#body-atlas" },
   { label: "Plans", href: "/plans" },
   { label: "About us", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -55,5 +49,5 @@ export const footerNav: NavItem[] = [
   ...mainNav,
   { label: "Book a home visit", href: "/contact#enquiry" },
   { label: "Privacy policy", href: "/privacy" },
-  { label: "3D model credits", href: "/credits" },
+  { label: "Credits", href: "/credits" },
 ];
