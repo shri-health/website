@@ -3,13 +3,17 @@
 import { useRef } from "react";
 import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
 import { Label } from "@/components/ui/Label";
+import Image from "next/image";
 import { SpotlightCard } from "@/components/motion/Interactive";
+import { AppHomeScreen } from "@/components/ui/AppHomeScreen";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
+import emblem from "../../../public/brand/emblem.png";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 
 const notes = [
-  { title: "Nurse Priya is on her way", meta: "Arriving 10:00 am", pos: "left-0 top-[18%]" },
-  { title: "Blood report reviewed", meta: "Dr. Mehra, all in range", pos: "right-0 top-[44%]" },
-  { title: "Sleep was better this week", meta: "7 h 10 m average", pos: "left-[6%] bottom-[14%]" },
+  { title: "Your nurse is on the way", meta: "Arriving at 10:00 am", when: "now", pos: "left-[0%] top-[44%]" },
+  { title: "Blood report reviewed", meta: "Your doctor says all is in range", when: "9:12 am", pos: "right-[0%] top-[10%]" },
+  { title: "Better sleep this week", meta: "7 h 10 m a night on average", when: "Mon", pos: "right-[3%] bottom-[10%]" },
 ];
 
 /** App call to action. The phone tilts toward the cursor; notifications float in one after another. */
@@ -32,51 +36,35 @@ export function AppDownload() {
             Your health, <em className="accent">in your pocket</em>
           </h2>
           <p className="measure mt-6 text-lg text-ink-soft">
-            Big text, few buttons. See a report the moment your doctor has reviewed it, know who is coming on Thursday, and call your Health Manager with one tap. Free for members and their families.
+            Big text, few buttons. Reports, visits and your Health Manager, one tap away. Free for members and family.
           </p>
           <AppStoreButtons className="mt-10" />
         </div>
-        <div className="relative hidden min-h-[34rem] items-center justify-center lg:flex">
-          <SpotlightCard tilt={10} className="w-64 rounded-[2.75rem]">
-            <div className="rounded-[2.75rem] bg-ink p-2.5 shadow-panel">
-              <PhoneScreen />
-            </div>
+        <div className="relative hidden min-h-[44rem] items-center justify-center lg:flex">
+          <SpotlightCard tilt={8} className="rounded-[3rem]">
+            <PhoneFrame className="w-[19rem]">
+              <AppHomeScreen />
+            </PhoneFrame>
           </SpotlightCard>
           <div aria-hidden className="pointer-events-none absolute inset-x-10 inset-y-12">
             {notes.map((n) => (
-              <div key={n.title} data-note className={`absolute ${n.pos} w-56 rounded-sm bg-surface/95 px-4 py-3 shadow-panel backdrop-blur`}>
-                <p className="text-sm font-medium">{n.title}</p>
-                <p className="text-xs text-ink-muted">{n.meta}</p>
+              <div key={n.title} data-note className={`absolute ${n.pos} flex w-[17rem] items-start gap-3 rounded-[1.1rem] bg-white/80 p-3 shadow-[0_20px_40px_-20px_rgb(6_32_30/0.35)] ring-1 ring-black/5 backdrop-blur-xl`}>
+                <span className="grid size-9 shrink-0 place-items-center rounded-[0.6rem] bg-green-700">
+                  <Image src={emblem} alt="" className="size-6 brightness-0 invert" sizes="24px" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline justify-between text-[0.7rem] text-ink-muted">
+                    <span className="font-medium uppercase tracking-wide">Shri Health</span>
+                    <span>{n.when}</span>
+                  </span>
+                  <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug">{n.title}</span>
+                  <span className="block text-[0.8rem] leading-snug text-ink-soft">{n.meta}</span>
+                </span>
               </div>
             ))}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function PhoneScreen() {
-  return (
-    <div className="overflow-hidden rounded-[2.25rem] bg-ivory px-5 pb-24 pt-11 text-ink">
-      <p className="text-ink-muted">Thursday</p>
-      <p className="font-display text-2xl">Good morning, Kamla ji</p>
-      <div className="mt-5 rounded-2xl bg-green-700 p-4 text-white">
-        <p className="text-sm text-white/70">Nurse visit today</p>
-        <p className="text-lg font-medium">10:00 am, Priya</p>
-      </div>
-      <div className="mt-3 rounded-2xl bg-surface p-4">
-        <p className="font-medium">Blood report is ready</p>
-        <p className="text-sm text-ink-muted">Reviewed by Dr. Mehra</p>
-      </div>
-      <div className="mt-3 rounded-2xl bg-surface p-4">
-        <p className="text-sm font-medium">Resting heart rate</p>
-        <div className="mt-3 flex h-14 items-end gap-1.5">
-          {[58, 64, 52, 70, 61, 63, 55].map((h, i) => (
-            <span key={i} className={i === 6 ? "flex-1 rounded bg-gold-500" : "flex-1 rounded bg-green-100"} style={{ height: `${h + 25}%` }} />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

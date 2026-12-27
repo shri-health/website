@@ -18,8 +18,7 @@ export function YearAtAGlance({ headingLevel = "h2" }: { headingLevel?: "h1" | "
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
         {headingLevel === "h1" ? <h1 id="year-heading" className="type-hero">A year of care, visit by visit</h1> : <SectionHeading id="year-heading" title="A year of care, visit by visit" />}
         <p className="measure text-lg text-ink-soft lg:justify-self-end">
-          Not one check-up and a report you never read. A steady rhythm of small checks, so nothing important waits a year to
-          be noticed.
+          Small, regular checks, so nothing waits a year to be noticed.
         </p>
       </div>
 

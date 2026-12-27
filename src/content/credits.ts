@@ -1,6 +1,6 @@
 /**
- * Open-source 3D models used on the site. CC-BY models must stay credited on
- * /credits. Originals are kept in assets-src/models; the optimised copies in
+ * Open-source 3D models used on the site. CC-BY models must stay credited (small print on
+ * /terms). Originals are kept in assets-src/models; the optimised copies in
  * public/models are what the site loads (gltf-transform, meshopt).
  * All were downloaded from poly.pizza.
  */
@@ -15,7 +15,7 @@ export const modelCredits: ModelCredit[] = [
 
 /**
  * Photographs that need credit (e.g. Unsplash, CC-BY). Pexels and owned photos
- * need none. The Photographs block on /credits hides itself when this is empty.
+ * need none. Listed in small print at the foot of /terms.
  */
 export type PhotoCredit = { file: string; title: string; author: string; license: string; source: string };
 

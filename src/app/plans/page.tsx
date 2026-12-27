@@ -26,11 +26,11 @@ export default function PlansPage() {
         path="/plans"
         image={heroPhoto("plans", "A daughter and her elderly mother looking at a tablet together", "62% 40%")}
         title="Plans and prices"
-        intro="Every plan includes your own Health Manager, three nurse visits at home each month, a medicine review every 10 days and a connected health band. Choose how much doctor and specialist time you want."
+        intro="Every plan includes a Health Manager, nurse visits at home and a health band."
       />
 
       <Section tone="surface" labelledBy="plans-heading" className="!pt-16 lg:!pt-24">
-        <PlansSection detailed title="Choose how you’d like to pay" intro="Long-term plans include more doctor and specialist time. Quarterly plans are a good way to start." />
+        <PlansSection detailed title="Choose how you’d like to pay" intro="Long-term plans add more doctor time." />
       </Section>
 
       <Section labelledBy="labs-heading">
@@ -39,7 +39,7 @@ export default function PlansPage() {
             <h2 id="labs-heading" className="type-h2">
               Every lab test, listed
             </h2>
-            <p className="measure mt-6 text-lg text-ink-soft">The tests included with each plan. Samples are collected at home wherever possible.</p>
+            <p className="measure mt-6 text-lg text-ink-soft">Samples are collected at home.</p>
           </div>
           <div className="border-t border-line">
             {panelOrder.map((id) => {
@@ -80,7 +80,7 @@ export default function PlansPage() {
               What plans don’t cover
             </h2>
             <p className="measure mt-6 text-lg text-ink-soft">
-              Shri Health is a care membership, not insurance. Keep your health insurance for hospital stays and emergencies.
+              A care membership, not insurance. Keep your health cover.
             </p>
           </div>
           <ul className="divide-y divide-line border-y border-line">

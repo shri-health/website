@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { metrics, stages, vitalsIntro } from "@/content/vitals";
 import { cn } from "@/lib/cn";
 import { Label } from "@/components/ui/Label";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 
 const VitalsScene = dynamic(() => import("./VitalsScene"), { ssr: false });
@@ -116,21 +117,16 @@ export function VitalsStory() {
 function Phone({ stage }: { stage: number }) {
   const alert = stage === 2 || stage === 3;
   return (
-    <div className="relative w-[13.5rem] origin-bottom-right scale-90 rounded-[2.4rem] bg-[#0b0f0e] p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10 sm:scale-100 lg:w-[17rem]">
-      <div className="relative h-[24rem] overflow-hidden rounded-[2rem] bg-ivory text-ink lg:h-[33rem]">
-        <div className="flex items-center justify-between px-6 pt-3 text-[0.7rem] font-medium">
-          <span>10:02</span>
-          <span className="h-4 w-16 rounded-full bg-black" />
-          <span>100%</span>
-        </div>
+    <PhoneFrame time="10:02" className="w-[12.5rem] lg:w-[16rem]">
+      <div className="relative h-full text-ink">
 
         {/* Notification banner (stage 4) */}
-        <div className={cn("absolute inset-x-2 top-9 z-10 rounded-2xl bg-white/95 p-3 shadow-lg backdrop-blur transition-all duration-500", stage === 3 ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0")}>
+        <div className={cn("absolute inset-x-2 top-0 z-10 rounded-2xl bg-white/95 p-3 shadow-lg backdrop-blur transition-all duration-500", stage === 3 ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0")}>
           <p className="text-[0.7rem] text-ink-muted">SHRI HEALTH · now</p>
           <p className="text-[0.8rem] font-medium leading-snug">Resting heart rate is higher than usual. Your Health Manager has been alerted.</p>
         </div>
 
-        <div className="px-4 pt-5">
+        <div className="px-4 pt-1">
           <p className="text-[0.7rem] text-ink-muted">Today</p>
           <p className="text-lg leading-tight">Ramesh ji</p>
         </div>
@@ -177,8 +173,7 @@ function Phone({ stage }: { stage: number }) {
             <div className="mt-3 rounded-full bg-butter py-2.5 text-center text-[0.8rem]">Call my Health Manager</div>
           </div>
         )}
-        <p className="absolute bottom-2 w-full text-center text-[0.6rem] text-ink-muted">Example screens</p>
       </div>
-    </div>
+    </PhoneFrame>
   );
 }

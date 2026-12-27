@@ -40,7 +40,7 @@ export default function PrivacyPage() {
           <div>
             <h2>Cookies</h2>
             <p className="mt-3">
-              This website remembers your text-size choice on your own device. It does not use advertising cookies.
+              This website does not use advertising or tracking cookies.
             </p>
           </div>
           <div>

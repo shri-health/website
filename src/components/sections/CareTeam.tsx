@@ -10,7 +10,7 @@ export function CareTeam() {
           <h2 id="team-heading" className="type-h2">
             The same few people, every time
           </h2>
-          <p className="measure mt-6 text-lg text-ink-soft">You never have to explain your history twice. A small team knows you, led by one person you can always reach.</p>
+          <p className="measure mt-6 text-lg text-ink-soft">One small team that knows your history.</p>
         </div>
 
         <div>

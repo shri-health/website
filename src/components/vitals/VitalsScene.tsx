@@ -14,7 +14,7 @@ import { BandModel } from "./BandModel";
  * 2 the heart rate rises (heart glows amber) · 3 the band signals the app ·
  * 4 resolved (heart calm again).
  *
- * The body is the open-source "Male base" (CC-BY, see /credits); heart,
+ * The body is the open-source "Male base" (CC-BY, credited on /terms); heart,
  * brain and kidneys are open-source models; the band is built in code.
  */
 

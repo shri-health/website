@@ -49,5 +49,5 @@ export const footerNav: NavItem[] = [
   ...mainNav,
   { label: "Book a home visit", href: "/contact#enquiry" },
   { label: "Privacy policy", href: "/privacy" },
-  { label: "Credits", href: "/credits" },
+  { label: "Terms of use", href: "/terms" },
 ];

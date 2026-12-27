@@ -116,7 +116,7 @@ Dantora relies on real photos. Until Shri Health supplies its own (real nurses, 
 slots use renders we own (`public/images/renders/`: Body Atlas and wristband stills) and brand-colour cards.
 To add photos: put WebP files in `public/images/photos/`, then set `img` on items in `src/content/home.ts`
 (`services.cards[].img`, `team.cards[].img`). Use only photos you own or have licensed; credit
-CC images on `/credits`.
+CC images in the small print on `/terms`.
 
 Primitives in `components/motion/`: `RevealText`, `Magnetic`, `SpotlightCard`, `Marquee`, `ScrollWords`.
 Import GSAP only from `@/components/motion/gsap`. Every animation respects `prefers-reduced-motion`.
@@ -124,7 +124,7 @@ Import GSAP only from `@/components/motion/gsap`. Every animation respects `pref
 ## 5. 3D architecture
 
 ### Models (open source only)
-- All models are CC0 / CC-BY from poly.pizza, listed in `content/credits.ts` and shown on `/credits`.
+- All models are CC0 / CC-BY from poly.pizza, listed in `content/credits.ts` and credited in small print on `/terms` (there is no credits page).
   **Adding a model = add it to credits.**
 - Pipeline: download to `assets-src/models/`, then optimise:
   ```bash
@@ -219,6 +219,6 @@ service area, whether the band is included in the price, and a legal review of `
 - All photos live in `public/images/photos/`. Any of .webp/.jpg/.png/.avif works; next/image resizes them.
 - **Page heroes are automatic:** `hero-about`, `hero-how-it-works`, `hero-plans`, `hero-contact`. `lib/photos.ts` → `heroPhoto()` checks at build time whether the file exists; if it does, `PageHero` shows it full-bleed behind a green scrim with white text, otherwise the plain ivory hero. Tune framing with the `position` argument (CSS object-position).
 - **Home slots are wired by hand** in `content/home.ts`: `why.photos` (row of three, hidden when empty), `services.cards[].img` (set `tone: "image"`), `team.cards[].img`.
-- Credit anything whose licence needs it in `content/credits.ts` → `photoCredits` (Pexels: none needed; Unsplash: photographer credit appreciated). The /credits Photographs block hides when empty.
+- Credit anything whose licence needs it in `content/credits.ts` → `photoCredits` (Pexels: none needed; Unsplash: photographer credit appreciated). They appear in the attribution line at the foot of `/terms`.
 - The earlier Openverse/Wikimedia photos were removed as not professional enough. Unsplash/Pexels block automated downloads, so photos are added by hand (or via their official APIs with a key).
 - The founder's name was removed from the site at client request (About page, `site.ts`, JSON-LD).

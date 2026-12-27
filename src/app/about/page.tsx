@@ -16,19 +16,19 @@ export const metadata = pageMetadata({
 const beliefs = [
   {
     title: "Prevention beats emergencies",
-    body: "Most hospital emergencies give warning signs months earlier. Regular checks catch them while they are still small and simple to treat.",
+    body: "Regular checks catch warning signs while they are small.",
   },
   {
     title: "Care should come to you",
-    body: "Travelling to clinics and sitting in queues is hard work at 70. Nurses, samples and most consultations happen at home.",
+    body: "Nurses, samples and most consultations happen at home.",
   },
   {
     title: "People decide, technology helps",
-    body: "Bands and data help us notice early. Every decision is made by a nurse or doctor who knows you.",
+    body: "Data helps us notice; a nurse or doctor decides.",
   },
   {
     title: "No one should face their health alone",
-    body: "Many older adults live alone or far from their children. A Health Manager who calls every week makes a real difference.",
+    body: "A weekly call from someone who knows you matters.",
   },
 ];
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
         path="/about"
         image={heroPhoto("about", "An older couple smiling together at home", "60% 30%")}
         title="We don’t just hand you a report. We stay with you all year."
-        intro="Shri Health is a personal health team for older adults and their families. We bring nurses, doctors, specialists, labs and hospitals together around one person."
+        intro="A personal health team for older adults and their families."
       />
 
       <Section tone="surface" labelledBy="why-heading">
@@ -49,17 +49,10 @@ export default function AboutPage() {
             <h2 id="why-heading" className="type-h2">
               Why we started
             </h2>
-            <div className="measure mt-8 space-y-5 text-lg text-ink-soft">
-              <p>
-                Too many people meet a doctor only when something has already gone wrong. Check-ups get postponed, reports sit
-                unread, and small warning signs are missed until a hospital stay costs far more, in money and in health, than
-                prevention would have.
-              </p>
-              <p>
-                After 60 it is harder still. Appointments are tiring, loneliness is common, and children often live in another
-                city. We built Shri Health so that someone qualified is always paying attention.
-              </p>
-            </div>
+            <p className="measure mt-8 text-lg text-ink-soft">
+              Too many people meet a doctor only when something has gone wrong. After 60, with children often in another city, we
+              believe someone qualified should always be paying attention.
+            </p>
           </div>
           <figure className="self-start rounded-lg bg-green-900 p-8 text-white sm:p-12">
             <blockquote className="font-display text-[2rem] leading-snug sm:text-[2.4rem]">
