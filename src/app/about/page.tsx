@@ -38,7 +38,7 @@ export default function AboutPage() {
       <PageHero
         crumb="About us"
         path="/about"
-        image={heroPhoto("about", "An older couple smiling together at home")}
+        image={heroPhoto("about", "An older couple smiling together at home", "60% 30%")}
         title="We don’t just hand you a report. We stay with you all year."
         intro="Shri Health is a personal health team for older adults and their families. We bring nurses, doctors, specialists, labs and hospitals together around one person."
       />

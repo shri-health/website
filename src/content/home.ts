@@ -20,7 +20,11 @@ export const why = {
   title: "One team, one record, all year behind you",
   body: "No running between clinics, no repeated tests, no reports nobody explains. Your nurse, doctor and Health Manager share one record of your health and decide together.",
   /** Optional photo row under the text: { src, alt, top? }. Empty = hidden. */
-  photos: [] as { src: string; alt: string; top?: boolean }[],
+  photos: [
+    { src: "/images/photos/why-1.webp", alt: "Four older friends laughing together outdoors" },
+    { src: "/images/photos/why-2.webp", alt: "A smiling older man with his doctor" },
+    { src: "/images/photos/why-3.webp", alt: "An older couple laughing on a garden bench" },
+  ] as { src: string; alt: string; top?: boolean }[],
 };
 
 export type ServiceCard = {
@@ -38,13 +42,13 @@ export const services = {
   body: "The band is how we notice. These are the people and services that act on it, all year, in your own home.",
   cards: [
     { title: "Your Health Manager", tone: "butter", links: ["Weekly check-ins", "24-hour help line", "Hospital and specialist help"] },
-    { title: "Nurse visits every 10 days", tone: "green", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
-    { title: "A doctor every month", tone: "ink", body: "Every report read against your last one, and explained simply." },
-    { title: "Lab tests at home", tone: "butter", body: "Samples taken at home; results go to your doctor." },
+    { title: "Nurse visits every 10 days", tone: "image", img: "/images/photos/nurse-visit.webp", alt: "A nurse taking an older man’s blood pressure at home", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
+    { title: "A doctor every month", tone: "image", img: "/images/photos/doctor-consult.webp", alt: "A doctor reassuring an older woman during a consultation", body: "Every report read against your last one, and explained simply." },
+    { title: "Lab tests at home", tone: "image", img: "/images/photos/lab-test.webp", alt: "A phlebotomist taking a blood sample from an older man at home", body: "Samples taken at home; results go to your doctor." },
     { title: "Nutrition and fitness", tone: "butter", body: "A nutritionist and a physical trainer, monthly on most plans." },
     { title: "Someone to talk to", tone: "green", body: "A psychologist for worry, low mood, loneliness or poor sleep." },
     { title: "24-hour hospital help", tone: "ink", body: "The right hospital, specialist and admission when it matters." },
-    { title: "Yearly full-body check-up", tone: "butter", body: "Heart, eyes, teeth, bones and breathing, all arranged for you." },
+    { title: "Yearly full-body check-up", tone: "image", img: "/images/photos/checkup.webp", alt: "A nurse checking an older man’s blood pressure with his wife beside him", body: "Heart, eyes, teeth, bones and breathing, all arranged for you." },
   ] as ServiceCard[],
 };
 
@@ -65,17 +69,17 @@ export const about = {
   ],
 };
 
-export type TeamCard = { role: string; does: string; img?: string };
+export type TeamCard = { role: string; does: string; img?: string; /** CSS object-position for the crop */ pos?: string };
 
 export const team = {
   eyebrow: "Your care team",
   title: "The people you’ll actually see, every visit.",
   cards: [
     { role: "Health Manager", does: "Your one point of contact, day and night" },
-    { role: "Nurse", does: "Visits every 10 days" },
-    { role: "Doctor", does: "Reviews every report, monthly" },
+    { role: "Nurse", does: "Visits every 10 days", img: "/images/photos/team-nurse.webp", pos: "62% center" },
+    { role: "Doctor", does: "Reviews every report, monthly", img: "/images/photos/team-doctor.webp", pos: "center top" },
     { role: "Nutritionist", does: "Meals planned around your health" },
-    { role: "Physical trainer", does: "Safe strength and balance" },
+    { role: "Physical trainer", does: "Safe strength and balance", img: "/images/photos/team-trainer.webp", pos: "48% center" },
     { role: "Psychologist", does: "Someone to talk to" },
   ] as TeamCard[],
 };

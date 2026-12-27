@@ -60,11 +60,11 @@ export function Why() {
           ))}
         </p>
         {why.photos.length > 0 && (
-          <ul className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-3">
+          <ul className="mx-auto mt-14 grid max-w-5xl gap-3 sm:grid-cols-3">
             {why.photos.map((p) => (
               <li key={p.src} className="overflow-hidden rounded-md bg-ivory-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.alt} loading="lazy" className={cn("aspect-[4/5] h-full w-full object-cover", p.top && "object-top")} />
+                <img src={p.src} alt={p.alt} loading="lazy" className={cn("aspect-[3/2] h-full w-full object-cover", p.top && "object-top")} />
               </li>
             ))}
           </ul>
@@ -289,7 +289,7 @@ export function TeamRail() {
             <article key={m.role} className="relative flex h-[32rem] w-[70vw] shrink-0 flex-col overflow-hidden rounded-md bg-[linear-gradient(160deg,#dfe8e3,#c9d7d0)] sm:w-[21rem]">
               {m.img ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={m.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={m.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos ?? "center" }} />
               ) : (
                 <span aria-hidden className="absolute inset-x-0 top-10 text-center text-[9rem] leading-none tracking-[-0.06em] text-green-700/12">
                   {String(i + 1).padStart(2, "0")}

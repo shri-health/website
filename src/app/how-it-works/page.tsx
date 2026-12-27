@@ -29,7 +29,7 @@ export default function HowItWorksPage() {
       <PageHero
         crumb="How it works"
         path="/how-it-works"
-        image={heroPhoto("how-it-works", "A nurse checking an older man’s blood pressure at home")}
+        image={heroPhoto("how-it-works", "A nurse checking an older woman’s blood pressure", "65% 35%")}
         title="How we look after you, step by step"
         intro="From the first phone call to the yearly check-up: what happens, who does it, and what you receive."
       />

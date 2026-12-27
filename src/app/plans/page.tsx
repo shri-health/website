@@ -24,7 +24,7 @@ export default function PlansPage() {
       <PageHero
         crumb="Plans and prices"
         path="/plans"
-        image={heroPhoto("plans", "A daughter and her elderly mother looking at a tablet together")}
+        image={heroPhoto("plans", "A daughter and her elderly mother looking at a tablet together", "62% 40%")}
         title="Plans and prices"
         intro="Every plan includes your own Health Manager, three nurse visits at home each month, a medicine review every 10 days and a connected health band. Choose how much doctor and specialist time you want."
       />

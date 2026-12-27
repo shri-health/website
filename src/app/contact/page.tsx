@@ -21,7 +21,7 @@ export default function ContactPage() {
         path="/contact"
         title="Talk to a Health Manager"
         intro="Health Managers answer 24 hours a day. Call us, or leave your number and we will call you back."
-        image={heroPhoto("contact", "A care coordinator smiling while on a phone call")}
+        image={heroPhoto("contact", "A care coordinator smiling on a headset", "70% 30%")}
       />
       <EnquirySection source="contact" />
       <FaqList faqs={faqs.filter((f) => /emergency|areas|hospital|smartphone/i.test(f.q))} title="Before you call" />
