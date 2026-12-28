@@ -1,24 +1,20 @@
 import { site } from "@/config/site";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Section } from "@/components/ui/Section";
-import { Label } from "@/components/ui/Label";
+import { EnquiryIntro } from "./EnquiryIntro";
 import { cn } from "@/lib/cn";
 
 /** Enquiry form with direct contact beside it. Used on the home, plans and contact pages. */
 export function EnquirySection({ source, title = "Book a home visit", headingLevel = "h2", className }: { source: string; title?: string; headingLevel?: "h1" | "h2"; className?: string }) {
-  const H = headingLevel;
   return (
     <Section id="enquiry" labelledBy="enquiry-heading" className={cn("scroll-mt-24", className)}>
       <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-24">
         <div>
-          <Label>Start here</Label>
-          <H id="enquiry-heading" className={headingLevel === "h1" ? "type-hero mt-6" : "type-h2 mt-6"}>
-            {title}
-          </H>
-          <p className="measure mt-6 text-lg text-ink-soft">
-            Leave your number and a Health Manager will call you back. A nurse can then visit to check your health at home,
-            and we’ll explain which plan fits, with no obligation to join.
-          </p>
+          <EnquiryIntro
+            title={title}
+            headingLevel={headingLevel}
+            intro="Leave your number and a Health Manager will call you back. A nurse can then visit to check your health at home, and we’ll explain which plan fits, with no obligation to join."
+          />
           <div className="mt-10 border-t border-line pt-8">
             <p className="text-ink-muted">Rather talk now?</p>
             <a href={site.contact.phoneHref} className="mt-1 block font-display text-4xl tabular-nums text-green-700 hover:underline">

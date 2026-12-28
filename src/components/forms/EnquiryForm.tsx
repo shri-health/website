@@ -9,6 +9,7 @@ import { site } from "@/config/site";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { enquiryFor, type EnquiryField, type EnquiryState } from "@/lib/enquiry";
 import { cn } from "@/lib/cn";
+import { useEnquiryTopic } from "@/lib/useEnquiryTopic";
 
 const initial: EnquiryState = { status: "idle" };
 
@@ -20,6 +21,7 @@ export function EnquiryForm({ source }: { source: string }) {
   const [state, action, pending] = useActionState(submitEnquiry, initial);
   const statusRef = useRef<HTMLDivElement>(null);
   const uid = useId();
+  const topic = useEnquiryTopic();
 
   useEffect(() => {
     if (state.status !== "idle") statusRef.current?.focus();
@@ -30,7 +32,7 @@ export function EnquiryForm({ source }: { source: string }) {
       <div ref={statusRef} tabIndex={-1} role="status" className="py-6 text-ink">
         <h3 className="type-h2">Almost done, {state.name}.</h3>
         <p className="mt-3 text-lg">Send us your details on WhatsApp and a Health Manager will call you back.</p>
-        <ButtonLink href={state.whatsappHref} size="lg" arrow className="mt-6 w-full sm:w-auto">
+        <ButtonLink href={state.whatsappHref} size="lg" arrow className="mt-6">
           Send on WhatsApp
         </ButtonLink>
       </div>
@@ -138,7 +140,7 @@ export function EnquiryForm({ source }: { source: string }) {
 
 
       <Field id={id("message")} label="Your message" error={err.message}>
-        <textarea id={id("message")} name="message" rows={3} placeholder="Message (optional)" defaultValue={val.message} aria-invalid={!!err.message} aria-describedby={describe("message")} className={inputCls(!!err.message)} />
+        <textarea key={topic?.message} id={id("message")} name="message" rows={3} placeholder="Message (optional)" defaultValue={val.message ?? topic?.message} aria-invalid={!!err.message} aria-describedby={describe("message")} className={inputCls(!!err.message)} />
       </Field>
 
       <div>

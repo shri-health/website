@@ -10,7 +10,7 @@ export default function NotFound() {
         <p className="mt-5 text-lg text-ink-soft">
           The link may be old or mistyped. You can go back to the home page, or call us and we will help straight away.
         </p>
-        <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+        <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href="/" size="lg">
             Go to the home page
           </ButtonLink>

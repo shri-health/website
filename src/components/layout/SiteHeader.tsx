@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { mainNav, site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -18,6 +18,15 @@ import wordmark from "../../../public/brand/wordmark-name.png";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Already on the home page, a link to "/" goes nowhere: glide back up to the hero instead.
+  const toHomeTop = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+    e.preventDefault();
+    const lenis = (window as Window & { __lenis?: { scrollTo: (y: number) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (window.location.hash) history.replaceState(null, "", window.location.pathname);
+  };
 
   return (
     <>
@@ -27,7 +36,7 @@ export function SiteHeader() {
         </a>
         <div className="mx-auto flex max-w-[90rem] items-start justify-between gap-3 px-4 pt-4 sm:px-6 lg:px-10">
           <div className="pointer-events-auto flex min-w-0 items-stretch gap-2">
-            <Link href="/" aria-label={`${site.name}, home`} className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-sm bg-surface py-2 pl-2 pr-4 shadow-[0_1px_2px_rgb(18_24_22/0.04)] sm:gap-3 sm:pr-5">
+            <Link href="/" onClick={toHomeTop} aria-label={`${site.name}, home`} className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-sm bg-surface py-2 pl-2 pr-4 shadow-[0_1px_2px_rgb(18_24_22/0.04)] sm:gap-3 sm:pr-5">
               <span className="grid size-10 shrink-0 place-items-center rounded-[0.6rem] bg-green-700">
                 <Image src={emblem} alt="" priority className="size-7 brightness-0 invert" sizes="28px" />
               </span>
@@ -37,7 +46,7 @@ export function SiteHeader() {
               <ul className="flex items-center">
                 {[{ label: "Home", href: "/" }, ...mainNav.filter((n) => n.href !== "/contact")].map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={cn("block rounded-full px-4 py-2 text-[1.0625rem] transition-colors hover:text-green-700", pathname === item.href ? "text-green-700" : "text-ink")}>
+                    <Link href={item.href} onClick={item.href === "/" ? toHomeTop : undefined} aria-current={pathname === item.href ? "page" : undefined} className={cn("block rounded-full px-4 py-2 text-[1.0625rem] transition-colors hover:text-green-700", pathname === item.href ? "text-green-700" : "text-ink")}>
                       {item.label}
                     </Link>
                   </li>

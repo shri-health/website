@@ -71,7 +71,7 @@ export function Why() {
             ))}
           </ul>
         )}
-        <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href="#team" size="lg">
             Our care team
           </ButtonLink>
@@ -134,11 +134,11 @@ function Card({ c, i }: { c: ServiceCard; i: number }) {
       ) : (
         <>
           <div aria-hidden className="relative mt-auto flex items-end justify-between">
-            <p className="text-lg">Discover</p>
+            <p className="text-lg">Enquire now</p>
             <ArrowCircle light={light} />
           </div>
-          {/* The whole card opens the enquiry form. */}
-          <Link href="/contact#enquiry" aria-label={`${c.title}: ask us about it`} className="absolute inset-0 z-10 rounded-md focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current" />
+          {/* The whole card opens the enquiry form, introduced for this service. */}
+          <Link href={c.topic ? `/contact?about=${c.topic}#enquiry` : "/contact#enquiry"} aria-label={`Enquire about ${c.title.toLowerCase()}`} className="absolute inset-0 z-10 rounded-md focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current" />
         </>
       )}
     </article>
@@ -228,7 +228,7 @@ export function About() {
               )),
             )}
           </p>
-          <div className="mt-14 grid gap-3 sm:flex sm:flex-wrap">
+          <div className="mt-14 flex flex-wrap gap-3">
             <ButtonLink href="/contact#enquiry" size="lg">
               Book a consultation
             </ButtonLink>

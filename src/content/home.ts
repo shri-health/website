@@ -1,3 +1,4 @@
+import type { EnquiryTopicId } from "./topics";
 /**
  * Home page copy, laid out like the Dantora template: hero, why, services rail,
  * about with numbers, care team rail, contact. Facts come from the HMaaS
@@ -33,6 +34,8 @@ export type ServiceCard = {
   img?: string;
   /** CSS object-position for the crop */
   pos?: string;
+  /** Enquiry topic its "Enquire now" link opens on the contact page (content/topics.ts). */
+  topic?: EnquiryTopicId;
   alt?: string;
   links?: string[];
   body?: string;
@@ -44,13 +47,13 @@ export const services = {
   body: "The band is how we notice. These are the people and services that act on it, all year, in your own home.",
   cards: [
     { title: "Your Health Manager", tone: "butter", links: ["Weekly check-ins", "24-hour help line", "Hospital and specialist help"] },
-    { title: "Nurse visits every 10 days", tone: "image", img: "/images/photos/nurse-visit.webp", alt: "A nurse taking an older man’s blood pressure at home", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
-    { title: "A doctor every month", tone: "image", img: "/images/photos/doctor-consult.webp", alt: "A doctor reassuring an older woman during a consultation", body: "Every report read against your last one, and explained simply." },
-    { title: "Lab tests at home", tone: "image", img: "/images/photos/lab-test.webp", alt: "A phlebotomist taking a blood sample from an older man at home", body: "Samples taken at home; results go to your doctor." },
-    { title: "Nutrition and fitness", tone: "image", img: "/images/photos/team-nutritionist.webp", pos: "45% center", alt: "A nutritionist going through a meal plan with an older woman", body: "A nutritionist and a physical trainer, monthly on most plans." },
-    { title: "Someone to talk to", tone: "image", img: "/images/photos/team-psychologist.webp", pos: "6% center", alt: "A psychologist listening to an older woman", body: "A psychologist for worry, low mood, loneliness or poor sleep." },
-    { title: "24-hour hospital help", tone: "image", img: "/images/photos/hospital-help.webp", pos: "40% center", alt: "A nurse helping an older man in a wheelchair", body: "The right hospital, specialist and admission when it matters." },
-    { title: "Yearly full-body check-up", tone: "image", img: "/images/photos/checkup.webp", alt: "A nurse checking an older man’s blood pressure with his wife beside him", body: "Heart, eyes, teeth, bones and breathing, all arranged for you." },
+    { title: "Nurse visits every 10 days", topic: "nurse-visits", tone: "image", img: "/images/photos/nurse-visit.webp", alt: "A nurse taking an older man’s blood pressure at home", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
+    { title: "A doctor every month", topic: "doctor", tone: "image", img: "/images/photos/doctor-consult.webp", alt: "A doctor reassuring an older woman during a consultation", body: "Every report read against your last one, and explained simply." },
+    { title: "Lab tests at home", topic: "lab-tests", tone: "image", img: "/images/photos/lab-test.webp", alt: "A phlebotomist taking a blood sample from an older man at home", body: "Samples taken at home; results go to your doctor." },
+    { title: "Nutrition and fitness", topic: "nutrition-fitness", tone: "image", img: "/images/photos/team-nutritionist.webp", pos: "45% center", alt: "A nutritionist going through a meal plan with an older woman", body: "A nutritionist and a physical trainer, monthly on most plans." },
+    { title: "Someone to talk to", topic: "psychologist", tone: "image", img: "/images/photos/team-psychologist.webp", pos: "6% center", alt: "A psychologist listening to an older woman", body: "A psychologist for worry, low mood, loneliness or poor sleep." },
+    { title: "24-hour hospital help", topic: "hospital-help", tone: "image", img: "/images/photos/hospital-help.webp", pos: "40% center", alt: "A nurse helping an older man in a wheelchair", body: "The right hospital, specialist and admission when it matters." },
+    { title: "Yearly full-body check-up", topic: "checkup", tone: "image", img: "/images/photos/checkup.webp", alt: "A nurse checking an older man’s blood pressure with his wife beside him", body: "Heart, eyes, teeth, bones and breathing, all arranged for you." },
   ] as ServiceCard[],
 };
 
