@@ -90,9 +90,9 @@ export function VitalsStory() {
             {/* On phones the app screen tells stages 3-5 itself, which leaves room to show it. */}
             <p className={cn("mt-2 max-w-sm text-[0.95rem] text-white/70 sm:mt-3 sm:text-base", stage >= 2 && "max-sm:sr-only")}>{s.body}</p>
             {stage === 1 && (
-              <ul className="mt-6 hidden grid-cols-2 gap-x-6 gap-y-2.5 sm:grid">
+              <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 sm:mt-6 sm:gap-x-6 sm:gap-y-2.5">
                 {metrics.map((m, i) => (
-                  <li key={m.label} className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2 text-sm motion-safe:animate-[rise_.5s_cubic-bezier(.22,1,.36,1)_both]" style={{ animationDelay: `${i * 50}ms` }}>
+                  <li key={m.label} className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-1.5 text-[0.8rem] sm:gap-3 sm:pb-2 sm:text-sm motion-safe:animate-[rise_.5s_cubic-bezier(.22,1,.36,1)_both]" style={{ animationDelay: `${i * 50}ms` }}>
                     <span className="text-white/70">{m.label}</span>
                     <span className="tabular-nums text-scan">{m.value}</span>
                   </li>

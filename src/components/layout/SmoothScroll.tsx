@@ -7,8 +7,9 @@ import { gsap, ScrollTrigger } from "@/components/motion/gsap";
 
 /**
  * Gentle inertial scrolling for mouse wheels, driven by GSAP's ticker so
- * scroll-scrubbed animations stay perfectly in sync. Touch keeps native
- * scrolling; reduced-motion visitors get no smoothing at all.
+ * scroll-scrubbed animations stay perfectly in sync. Touch-only devices keep
+ * plain native scrolling (Lenis is not started there at all); reduced-motion
+ * visitors get no smoothing either.
  *
  * On every route change the new page opens at the top (or at its #hash).
  * Without this Lenis keeps the old scroll position and drags the new page to it.
@@ -19,6 +20,7 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(any-pointer: fine)").matches) return;
     const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 0.9, anchors: { offset: -88 } });
     lenisRef.current = lenis;
     // Exposed so automated visual checks can jump to an exact scroll position.

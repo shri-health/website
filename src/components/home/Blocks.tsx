@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { about, services, team, why, type ServiceCard } from "@/content/home";
 import { ButtonLink } from "@/components/ui/Button";
@@ -70,7 +71,7 @@ export function Why() {
             ))}
           </ul>
         )}
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
           <ButtonLink href="#team" size="lg">
             Our care team
           </ButtonLink>
@@ -131,10 +132,14 @@ function Card({ c, i }: { c: ServiceCard; i: number }) {
           ))}
         </ul>
       ) : (
-        <div className="relative mt-auto flex items-end justify-between">
-          <p className="text-lg">Discover</p>
-          <ArrowCircle light={light} />
-        </div>
+        <>
+          <div aria-hidden className="relative mt-auto flex items-end justify-between">
+            <p className="text-lg">Discover</p>
+            <ArrowCircle light={light} />
+          </div>
+          {/* The whole card opens the enquiry form. */}
+          <Link href="/contact#enquiry" aria-label={`${c.title}: ask us about it`} className="absolute inset-0 z-10 rounded-md focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current" />
+        </>
       )}
     </article>
   );
@@ -223,7 +228,7 @@ export function About() {
               )),
             )}
           </p>
-          <div className="mt-14 flex flex-wrap gap-3">
+          <div className="mt-14 grid gap-3 sm:flex sm:flex-wrap">
             <ButtonLink href="/contact#enquiry" size="lg">
               Book a consultation
             </ButtonLink>

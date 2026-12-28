@@ -60,7 +60,7 @@ export default function HowItWorksPage() {
               We find the right hospital, send your history and keep your family informed. In an emergency, call 112 first.
             </p>
             <div data-stagger>
-              <ButtonLink href="/contact#enquiry" size="lg" className="mt-10">
+              <ButtonLink href="/contact#enquiry" size="lg" className="mt-10 w-full sm:w-auto">
                 Book a home visit
               </ButtonLink>
             </div>

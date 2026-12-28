@@ -30,7 +30,7 @@ export function EnquiryForm({ source }: { source: string }) {
       <div ref={statusRef} tabIndex={-1} role="status" className="py-6 text-ink">
         <h3 className="type-h2">Almost done, {state.name}.</h3>
         <p className="mt-3 text-lg">Send us your details on WhatsApp and a Health Manager will call you back.</p>
-        <ButtonLink href={state.whatsappHref} size="lg" arrow className="mt-6">
+        <ButtonLink href={state.whatsappHref} size="lg" arrow className="mt-6 w-full sm:w-auto">
           Send on WhatsApp
         </ButtonLink>
       </div>

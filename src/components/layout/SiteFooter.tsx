@@ -15,7 +15,7 @@ export function SiteFooter() {
             <a href={contact.phoneHref} className="mt-6 block font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-medium leading-none tracking-[-0.03em] text-ivory hover:text-gold-300">
               {contact.phoneDisplay}
             </a>
-            <p className="mt-3">Answered by a person, 24 hours a day.</p>
+            <p className="mt-3">Our Customer Support team can assist you with appointments, service availability, home visits, payments, and other healthcare-related queries. 24 hours a day.</p>
             <AppStoreButtons onDark className="mt-8" />
           </div>
           <nav aria-label="Footer">
@@ -48,7 +48,14 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="type-label flex flex-wrap justify-between gap-4 py-6 text-white/45">
-          <span>© {site.legalName}</span>
+          <span>
+            {/* This face draws © as a small raised mark; an icon at cap height matches the label text. */}
+            <svg aria-label="Copyright" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="mr-[0.35em] inline-block size-[1.05em] align-[-0.17em]">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M15.3 9.2a4.2 4.2 0 1 0 0 5.6" />
+            </svg>
+            {site.legalName}
+          </span>
           <span>A care membership, not insurance. In an emergency, call 112.</span>
         </div>
       </div>

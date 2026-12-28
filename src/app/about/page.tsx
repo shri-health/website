@@ -96,7 +96,7 @@ export default function AboutPage() {
               Meet a nurse at home before you decide
             </h2>
             <div data-stagger>
-              <ButtonLink href="/contact#enquiry" size="lg" className="mt-10">
+              <ButtonLink href="/contact#enquiry" size="lg" className="mt-10 w-full sm:w-auto">
                 Book a home visit
               </ButtonLink>
             </div>
