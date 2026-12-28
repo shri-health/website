@@ -35,7 +35,8 @@ export default function HowItWorksPage() {
         intro="From the first call to the yearly check-up."
       />
 
-      <Section tone="surface" labelledBy="start-heading">
+      {/* The step deck ends with its own room (see StackSteps), so no bottom padding here. */}
+      <Section tone="surface" labelledBy="start-heading" className="!pb-0">
         <SectionHeading id="start-heading" title="Getting started" intro="Four steps, all at home." />
         <StackSteps steps={gettingStarted} />
       </Section>

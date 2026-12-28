@@ -65,7 +65,9 @@ const deck = [
 
 /**
  * Steps as a deck of cards: each card pins near the top while the next one
- * slides up over it; the card underneath shrinks and dims a little. The dim
+ * slides up over it; the card underneath shrinks and dims a little. All cards
+ * share one height and the list ends with some room, so the last card can
+ * stick too: the deck settles into an even pile before it scrolls away. The dim
  * is an overlay's opacity, not a CSS filter: filters repaint the whole card
  * every frame, and tweening one from "none" can start it at brightness(0).
  */
@@ -86,11 +88,11 @@ export function StackSteps({ steps }: { steps: Step[] }) {
     { scope: ref },
   );
   return (
-    <ol ref={ref} className="mt-16">
+    <ol ref={ref} className="mt-16 pb-[14svh]">
       {steps.map((s, i) => (
         <li key={s.title} data-card className="sticky mb-6 last:mb-0" style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}>
-          <div data-face className={cn("relative grid origin-top overflow-hidden rounded-lg will-change-transform lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
-            <div className="flex flex-col p-6 sm:p-12">
+          <div data-face className={cn("relative flex h-[min(34rem,calc(100svh-12.5rem))] origin-top flex-col overflow-hidden rounded-lg will-change-transform lg:grid lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
+            <div className="flex shrink-0 flex-col p-6 sm:p-12 lg:shrink">
               <span className={cn("text-[3.5rem] leading-none tracking-[-0.05em] sm:text-[5rem] lg:text-[7rem]", i === 1 ? "text-white/25" : "text-green-700/20")}>{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-[clamp(1.6rem,1.3rem+1.4vw,2.6rem)] leading-tight tracking-[-0.02em] sm:mt-6 lg:mt-auto">{s.title}</h3>
               <p className={cn("mt-3 max-w-md text-lg", i === 1 ? "text-white/75" : "text-ink-soft")}>{s.body}</p>
@@ -104,7 +106,7 @@ export function StackSteps({ steps }: { steps: Step[] }) {
             </div>
             {s.img ? (
               // On phones the photo leads the card, so it's seen before the next card slides over.
-              <div className="relative order-first aspect-[2/1] sm:aspect-[16/10] lg:order-none lg:aspect-auto">
+              <div className="relative order-first min-h-0 flex-1 lg:order-none">
                 <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: s.position ?? "center" }} />
               </div>
             ) : (
