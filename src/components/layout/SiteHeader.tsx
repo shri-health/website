@@ -26,12 +26,12 @@ export function SiteHeader() {
           Skip to main content
         </a>
         <div className="mx-auto flex max-w-[90rem] items-start justify-between gap-3 px-4 pt-4 sm:px-6 lg:px-10">
-          <div className="pointer-events-auto flex items-stretch gap-2">
-            <Link href="/" aria-label={`${site.name}, home`} className="flex items-center gap-3 rounded-sm bg-surface py-2 pl-2 pr-4 shadow-[0_1px_2px_rgb(18_24_22/0.04)]">
-              <span className="grid size-10 place-items-center rounded-[0.6rem] bg-green-700">
+          <div className="pointer-events-auto flex min-w-0 items-stretch gap-2">
+            <Link href="/" aria-label={`${site.name}, home`} className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-sm bg-surface py-2 pl-2 pr-4 shadow-[0_1px_2px_rgb(18_24_22/0.04)] sm:gap-3 sm:pr-5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-[0.6rem] bg-green-700">
                 <Image src={emblem} alt="" priority className="size-7 brightness-0 invert" sizes="28px" />
               </span>
-              <Image src={wordmark} alt="" priority className="h-[1.05rem] w-auto" sizes="150px" />
+              <Image src={wordmark} alt="" priority className="h-[0.95rem] w-auto shrink-0 sm:h-[1.05rem]" sizes="150px" />
             </Link>
             <nav aria-label="Main" className="hidden items-center rounded-sm bg-surface px-3 shadow-[0_1px_2px_rgb(18_24_22/0.04)] lg:flex">
               <ul className="flex items-center">
@@ -46,7 +46,7 @@ export function SiteHeader() {
             </nav>
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-2">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-2">
             <span className="hidden sm:block">
               <ButtonLink href="/contact#enquiry" arrow size="md">
                 Contact us
@@ -57,13 +57,13 @@ export function SiteHeader() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className="flex h-12 items-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] text-ink lg:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="grid size-12 place-items-center rounded-full bg-surface text-ink lg:hidden"
             >
               <span aria-hidden className="relative block h-2.5 w-4">
                 <span className={cn("absolute left-0 block h-[1.5px] w-4 bg-current transition-transform duration-300", open ? "top-1 rotate-45" : "top-0")} />
                 <span className={cn("absolute left-0 block h-[1.5px] w-4 bg-current transition-transform duration-300", open ? "top-1 -rotate-45" : "top-2.5")} />
               </span>
-              {open ? "Close" : "Menu"}
             </button>
           </div>
         </div>

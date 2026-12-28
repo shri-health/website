@@ -23,9 +23,9 @@ export function Hero() {
             <div>
               <p className="flex items-center gap-4 text-[1.0625rem] text-green-700">
                 {hero.trust}
-                <span aria-hidden className="h-px w-12 bg-green-700/60" />
+                <span aria-hidden className="hidden h-px w-12 bg-green-700/60 sm:block" />
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
                 <ButtonLink href="/contact#enquiry" size="lg">
                   Book a home visit
                 </ButtonLink>
@@ -34,9 +34,9 @@ export function Hero() {
                 </ButtonLink>
               </div>
             </div>
-            <ul className="mt-10 flex max-w-[32rem] flex-wrap justify-start gap-2.5 lg:mt-0 lg:justify-end">
+            <ul className="mt-8 flex max-w-[32rem] flex-wrap justify-start gap-2 sm:mt-10 sm:gap-2.5 lg:mt-0 lg:justify-end">
               {hero.chips.map((c) => (
-                <li key={c} className="rounded-full bg-surface/85 px-6 py-3 text-[1.0625rem] shadow-[inset_0_0_0_1px_var(--color-line)] backdrop-blur">
+                <li key={c} className="rounded-full bg-surface/85 px-4 py-2 text-[0.95rem] shadow-[inset_0_0_0_1px_var(--color-line)] sm:px-6 sm:py-3 sm:text-[1.0625rem] backdrop-blur">
                   {c}
                 </li>
               ))}

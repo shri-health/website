@@ -15,7 +15,7 @@ export function FaqList({ faqs, title = "Questions families ask us" }: { faqs: F
   const [open, setOpen] = useState<number | null>(0);
   const uid = useId();
   return (
-    <section aria-labelledby={`${uid}-h`} className="bg-ivory py-24 lg:py-32">
+    <section aria-labelledby={`${uid}-h`} className="bg-ivory py-16 sm:py-24 lg:py-32">
       <JsonLd data={faqSchema(faqs)} />
       <div className="container-page grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-24">
         <div className="lg:sticky lg:top-32 lg:self-start">

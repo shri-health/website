@@ -8,7 +8,7 @@
  */
 
 export const hero = {
-  eyebrow: "About Shri Health",
+  eyebrow: "Your longevity partner",
   title: "Health care that comes home, and stays all year",
   body: "Nurse visits, doctor reviews, lab tests and a screenless health band, all at home, with results explained in words you actually understand.",
   trust: "Doctor-led care at home across Delhi NCR",
@@ -31,6 +31,8 @@ export type ServiceCard = {
   title: string;
   tone: "butter" | "green" | "image" | "ink";
   img?: string;
+  /** CSS object-position for the crop */
+  pos?: string;
   alt?: string;
   links?: string[];
   body?: string;
@@ -45,9 +47,9 @@ export const services = {
     { title: "Nurse visits every 10 days", tone: "image", img: "/images/photos/nurse-visit.webp", alt: "A nurse taking an older man’s blood pressure at home", body: "Blood pressure, sugar, oxygen and medicines, checked in your own home." },
     { title: "A doctor every month", tone: "image", img: "/images/photos/doctor-consult.webp", alt: "A doctor reassuring an older woman during a consultation", body: "Every report read against your last one, and explained simply." },
     { title: "Lab tests at home", tone: "image", img: "/images/photos/lab-test.webp", alt: "A phlebotomist taking a blood sample from an older man at home", body: "Samples taken at home; results go to your doctor." },
-    { title: "Nutrition and fitness", tone: "butter", body: "A nutritionist and a physical trainer, monthly on most plans." },
-    { title: "Someone to talk to", tone: "green", body: "A psychologist for worry, low mood, loneliness or poor sleep." },
-    { title: "24-hour hospital help", tone: "ink", body: "The right hospital, specialist and admission when it matters." },
+    { title: "Nutrition and fitness", tone: "image", img: "/images/photos/team-nutritionist.webp", pos: "45% center", alt: "A nutritionist going through a meal plan with an older woman", body: "A nutritionist and a physical trainer, monthly on most plans." },
+    { title: "Someone to talk to", tone: "image", img: "/images/photos/team-psychologist.webp", pos: "6% center", alt: "A psychologist listening to an older woman", body: "A psychologist for worry, low mood, loneliness or poor sleep." },
+    { title: "24-hour hospital help", tone: "image", img: "/images/photos/hospital-help.webp", pos: "40% center", alt: "A nurse helping an older man in a wheelchair", body: "The right hospital, specialist and admission when it matters." },
     { title: "Yearly full-body check-up", tone: "image", img: "/images/photos/checkup.webp", alt: "A nurse checking an older man’s blood pressure with his wife beside him", body: "Heart, eyes, teeth, bones and breathing, all arranged for you." },
   ] as ServiceCard[],
 };
@@ -75,12 +77,12 @@ export const team = {
   eyebrow: "Your care team",
   title: "The people you’ll actually see, every visit.",
   cards: [
-    { role: "Health Manager", does: "Your one point of contact, day and night" },
+    { role: "Health Manager", does: "Your one point of contact, day and night", img: "/images/photos/step-call.webp", pos: "40% center" },
     { role: "Nurse", does: "Visits every 10 days", img: "/images/photos/team-nurse.webp", pos: "center" },
     { role: "Doctor", does: "Reviews every report, monthly", img: "/images/photos/team-doctor.webp", pos: "center top" },
     { role: "Nutritionist", does: "Meals planned around your health", img: "/images/photos/team-nutritionist.webp", pos: "40% center" },
     { role: "Physical trainer", does: "Safe strength and balance", img: "/images/photos/team-trainer.webp", pos: "48% center" },
-    { role: "Psychologist", does: "Someone to talk to", img: "/images/photos/team-psychologist.webp", pos: "center" },
+    { role: "Psychologist", does: "Someone to talk to", img: "/images/photos/team-psychologist.webp", pos: "6% center" },
   ] as TeamCard[],
 };
 

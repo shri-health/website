@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 
 const gettingStarted = [
   { title: "Call us", body: "Tell us about yourself or your parent. A Health Manager books your first visit.", points: ["Free first call", "24 hours a day"], img: photo("step-call"), alt: "A care coordinator taking a call" },
-  { title: "A nurse visits", body: "Your history, medicines and old reports, noted calmly at home.", points: ["At your home", "About an hour"], img: photo("step-nurse"), alt: "A nurse visiting an older person at home" },
+  { title: "A nurse visits", body: "Your history, medicines and old reports, noted calmly at home.", points: ["At your home", "About an hour"], img: photo("step-nurse"), alt: "A nurse visiting an older person at home", position: "center 30%" },
   { title: "We measure", body: "Vitals and blood tests give your doctor a clear starting point.", points: ["Blood pressure", "Sugar", "Blood tests"], img: photo("step-measure"), alt: "A nurse measuring blood pressure" },
   { title: "Your plan begins", body: "Your doctor writes your plan, and regular care starts.", points: ["Doctor-led plan", "Band connected"], img: photo("step-plan"), alt: "A doctor talking with an older patient" },
 ];

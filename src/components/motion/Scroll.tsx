@@ -65,7 +65,9 @@ const deck = [
 
 /**
  * Steps as a deck of cards: each card pins near the top while the next one
- * slides up over it; the card underneath shrinks and dims a little.
+ * slides up over it; the card underneath shrinks and dims a little. The dim
+ * is an overlay's opacity, not a CSS filter: filters repaint the whole card
+ * every frame, and tweening one from "none" can start it at brightness(0).
  */
 export function StackSteps({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -76,7 +78,9 @@ export function StackSteps({ steps }: { steps: Step[] }) {
       cards.forEach((card, i) => {
         const next = cards[i + 1];
         if (!next) return;
-        gsap.to(card.querySelector("[data-face]"), { scale: 0.93, filter: "brightness(0.82)", ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true } });
+        const st = { trigger: next, start: "top bottom", end: "top 20%", scrub: true };
+        gsap.fromTo(card.querySelector("[data-face]"), { scale: 1 }, { scale: 0.93, ease: "none", scrollTrigger: st });
+        gsap.fromTo(card.querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.16, ease: "none", scrollTrigger: st });
       });
     },
     { scope: ref },
@@ -85,7 +89,7 @@ export function StackSteps({ steps }: { steps: Step[] }) {
     <ol ref={ref} className="mt-16">
       {steps.map((s, i) => (
         <li key={s.title} data-card className="sticky mb-6 last:mb-0" style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}>
-          <div data-face className={cn("grid origin-top overflow-hidden rounded-lg lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
+          <div data-face className={cn("relative grid origin-top overflow-hidden rounded-lg will-change-transform lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
             <div className="flex flex-col p-8 sm:p-12">
               <span className={cn("text-[5rem] leading-none tracking-[-0.05em] lg:text-[7rem]", i === 1 ? "text-white/25" : "text-green-700/20")}>{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-6 text-[clamp(1.8rem,1.3rem+1.4vw,2.6rem)] leading-tight tracking-[-0.02em] lg:mt-auto">{s.title}</h3>
@@ -99,13 +103,15 @@ export function StackSteps({ steps }: { steps: Step[] }) {
               </ul>
             </div>
             {s.img ? (
-              <div className="relative min-h-[16rem] lg:min-h-0">
+              // On phones the photo leads the card, so it's seen before the next card slides over.
+              <div className="relative order-first aspect-[16/10] lg:order-none lg:aspect-auto">
                 <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: s.position ?? "center" }} />
               </div>
             ) : (
               // Until the step's photo is added: a quiet tinted panel instead of a broken image.
               <div aria-hidden className={cn("hidden lg:block", i === 1 ? "bg-green-700" : "bg-green-700/[0.06]")} />
             )}
+            <div data-shade aria-hidden className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
           </div>
         </li>
       ))}

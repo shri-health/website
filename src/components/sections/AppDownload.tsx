@@ -36,7 +36,8 @@ export function AppDownload() {
             Your health, <em className="accent">in your pocket</em>
           </h2>
           <p className="measure mt-6 text-lg text-ink-soft">
-            Big text, few buttons. Reports, visits and your Health Manager, one tap away. Free for members and family.
+            Your band readings, reports and next visit in one place, explained in plain words. Reach your Health Manager in one tap,
+            and let your family follow along with your permission.
           </p>
           <AppStoreButtons className="mt-10" />
         </div>

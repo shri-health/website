@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Label onDark>Talk to us</Label>
-            <a href={contact.phoneHref} className="mt-6 block font-display text-[clamp(2.2rem,1.4rem+3vw,4rem)] font-medium leading-none tracking-[-0.04em] text-ivory hover:text-gold-300">
+            <a href={contact.phoneHref} className="mt-6 block font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-medium leading-none tracking-[-0.03em] text-ivory hover:text-gold-300">
               {contact.phoneDisplay}
             </a>
             <p className="mt-3">Answered by a person, 24 hours a day.</p>

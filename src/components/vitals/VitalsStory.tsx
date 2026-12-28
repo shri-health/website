@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { metrics, stages, vitalsIntro } from "@/content/vitals";
 import { cn } from "@/lib/cn";
 import { Label } from "@/components/ui/Label";
@@ -70,24 +70,25 @@ export function VitalsStory() {
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_45%,#0f3f3a_0%,#082a28_60%,#061f1d_100%)]" />
       <div className="absolute inset-0">{load && <VitalsScene progress={progress} reducedMotion={reduced} active={active} />}</div>
 
-      <div className="pointer-events-none relative mx-auto grid h-full max-w-[90rem] grid-rows-[auto_1fr_auto] px-4 pb-8 pt-28 sm:px-6 lg:grid-cols-[minmax(0,26rem)_1fr_minmax(0,20rem)] lg:grid-rows-1 lg:items-center lg:px-10 lg:pt-20">
+      <div className="pointer-events-none relative mx-auto grid h-full max-w-[90rem] grid-rows-[auto_minmax(0,1fr)] px-4 pb-24 pt-24 sm:px-6 sm:pb-8 sm:pt-28 lg:grid-cols-[minmax(0,26rem)_1fr_minmax(0,20rem)] lg:grid-rows-1 lg:items-center lg:px-10 lg:pt-20">
         {/* Story text */}
         <div className="pointer-events-auto">
           <Label onDark>{vitalsIntro.eyebrow}</Label>
           <h2 id="vitals-heading" className="mt-5 text-[clamp(1.9rem,1.3rem+1.8vw,2.8rem)] leading-[1.1] tracking-[-0.02em]">
             {vitalsIntro.title}
           </h2>
-          <ol aria-hidden className="mt-8 flex gap-1.5">
+          <ol aria-hidden className="mt-5 flex gap-1.5 lg:mt-8">
             {stages.map((x, i) => (
               <li key={x.id} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= stage ? (i === 2 || i === 3 ? "bg-amber" : "bg-scan") : "bg-white/15")} />
             ))}
           </ol>
-          <div key={s.id} className="mt-6 motion-safe:animate-[rise_.5s_cubic-bezier(.22,1,.36,1)_both]" aria-live="polite">
+          <div key={s.id} className="mt-4 lg:mt-6 motion-safe:animate-[rise_.5s_cubic-bezier(.22,1,.36,1)_both]" aria-live="polite">
             <p className="text-sm text-white/55">
               {String(stage + 1).padStart(2, "0")} / {String(stages.length).padStart(2, "0")}
             </p>
-            <h3 className="mt-2 text-2xl leading-snug">{s.title}</h3>
-            <p className="mt-3 max-w-sm text-white/70">{s.body}</p>
+            <h3 className="mt-2 text-xl leading-snug sm:text-2xl">{s.title}</h3>
+            {/* On phones the app screen tells stages 3-5 itself, which leaves room to show it. */}
+            <p className={cn("mt-2 max-w-sm text-[0.95rem] text-white/70 sm:mt-3 sm:text-base", stage >= 2 && "max-sm:sr-only")}>{s.body}</p>
             {stage === 1 && (
               <ul className="mt-6 hidden grid-cols-2 gap-x-6 gap-y-2.5 sm:grid">
                 {metrics.map((m, i) => (
@@ -101,18 +102,47 @@ export function VitalsStory() {
           </div>
         </div>
 
-        <div />
+        <div className="hidden lg:block" />
 
         {/* The app */}
-        <div className={cn("pointer-events-auto justify-self-end transition-opacity duration-500 lg:justify-self-auto lg:opacity-100", stage < 2 ? "max-lg:pointer-events-none max-lg:opacity-0" : "opacity-100")}>
+        <FitBelowLg className={cn("pointer-events-auto transition-opacity duration-500 lg:opacity-100", stage < 2 ? "max-lg:pointer-events-none max-lg:opacity-0" : "opacity-100")}>
           <Phone stage={stage} />
-        </div>
+        </FitBelowLg>
       </div>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ Phone */
+
+/**
+ * Below lg the phone shares a short screen with the story text: scale it down
+ * as a whole (resizing it would reflow the app screen) to fit the space left,
+ * anchored bottom right.
+ */
+function FitBelowLg({ children, className }: { children: ReactNode; className?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = box.current!;
+    const fit = () => {
+      const h = inner.current!.offsetHeight;
+      setScale(window.innerWidth >= 1024 || !h ? 1 : Math.min(1, el.clientHeight / h));
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    fit();
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className={cn("relative min-h-0 pt-4 lg:pt-0", className)}>
+      <div ref={inner} className="max-lg:absolute max-lg:bottom-0 max-lg:right-0 max-lg:origin-bottom-right" style={scale < 1 ? { transform: `scale(${scale})` } : undefined}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function Phone({ stage }: { stage: number }) {
   const alert = stage === 2 || stage === 3;

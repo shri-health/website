@@ -48,7 +48,7 @@ export function Why() {
   );
   return (
     <RideBlock className="z-10 bg-surface" labelledBy="why-heading">
-      <div className="mx-auto max-w-4xl px-4 py-32 text-center sm:px-6 lg:py-44">
+      <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-32 lg:py-44">
         <Label>{why.eyebrow}</Label>
         <h2 id="why-heading" className="type-h2 mt-6">
           {why.title}
@@ -110,7 +110,7 @@ function Card({ c, i }: { c: ServiceCard; i: number }) {
       {c.img && (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(c.img)} alt={c.alt ?? ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={asset(c.img)} alt={c.alt ?? ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: c.pos ?? "center" }} />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/25 to-black/60" />
         </>
       )}

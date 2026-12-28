@@ -15,7 +15,7 @@ export function CareTeam() {
           <div className="mt-10 grid grid-cols-2 gap-3">
             <ImageReveal src="/images/photos/team-nurse.webp" alt="A smiling nurse from the care team" position="center" className="row-span-2 aspect-[3/5]" sizes="(min-width: 1024px) 18vw, 50vw" drift={14} />
             <ImageReveal src="/images/photos/team-nutritionist.webp" alt="A nutritionist going through a meal plan with an older woman" position="40% center" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={6} />
-            <ImageReveal src="/images/photos/team-psychologist.webp" alt="A psychologist listening to an older woman" position="center" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={8} />
+            <ImageReveal src="/images/photos/team-psychologist.webp" alt="A psychologist listening to an older woman" position="8% center" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={8} />
           </div>
         </div>
 

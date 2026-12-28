@@ -65,19 +65,6 @@ export function PlansSection({ detailed, title, intro, headingId = "plans-headin
 
       {planGroups.map((g, i) => (
         <div key={g.id} id={`panel-${g.id}`} data-panel={i} role="tabpanel" aria-labelledby={`tab-${g.id}`} hidden={index !== i} className="mt-12">
-          {detailed && (
-            <div className="mb-6 rounded-lg border border-line bg-surface p-7 lg:p-8">
-              <h3 className="type-h3">In every {g.tab.toLowerCase()} plan</h3>
-              <ul className="mt-5 grid gap-x-10 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {g.shared.map((s) => (
-                  <li key={s} className="flex gap-3 text-ink-soft">
-                    <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-green-600" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
           <div className="grid gap-4 lg:grid-cols-3">
             {g.plans.map((p) => (
               <div key={p.id} data-card className="h-full">
@@ -85,6 +72,26 @@ export function PlansSection({ detailed, title, intro, headingId = "plans-headin
               </div>
             ))}
           </div>
+          {/* What the cards share, said once beneath them: an open checklist, not another card. */}
+          {detailed && (
+            <div className="mt-12 border-t border-line pt-8 lg:mt-16 lg:grid lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16 lg:pt-10">
+              <h3 className="text-xl leading-snug tracking-[-0.01em]">
+                Included in every {g.tab.toLowerCase()} plan
+              </h3>
+              <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:mt-0 lg:grid-cols-3">
+                {g.shared.map((s) => (
+                  <li key={s} className="flex gap-3">
+                    <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-green-700/10 text-green-700">
+                      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m3.5 8.5 3 3 6-7" />
+                      </svg>
+                    </span>
+                    <span className="text-ink-soft">{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       ))}
     </div>

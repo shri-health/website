@@ -13,7 +13,7 @@ const tones: Record<Tone, string> = {
 /** Page section. Owns vertical rhythm so sections never set their own outer padding. */
 export function Section({ id, tone = "ivory", className, children, labelledBy }: { id?: string; tone?: Tone; className?: string; children: ReactNode; labelledBy?: string }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn(tones[tone], "py-24 lg:py-32", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn(tones[tone], "py-16 sm:py-24 lg:py-32", className)}>
       <div className="container-page">{children}</div>
     </section>
   );

@@ -202,6 +202,12 @@ function Helix({ offsetX, tilt, reducedMotion, count }: { offsetX: number; tilt:
     u.uScale.value = gl.getPixelRatio() * Math.min(1.4, size.height / 800) * 1.6;
   });
 
+  // Portrait phones show only ~2.5 world units across, less than the helix is wide:
+  // shrink it to the width and keep it on screen, low behind the hero's lower half.
+  const aspect = size.width / size.height;
+  const portrait = aspect < 0.8;
   const narrow = size.width < 900;
-  return <points geometry={geometry} material={material} position={[narrow ? 1.9 : offsetX, narrow ? -1.2 : 0, 0]} rotation={[0.08, 0, tilt]} frustumCulled={false} />;
+  const scale = portrait ? Math.max(0.55, Math.min(1, aspect * 1.35)) : 1;
+  const position: [number, number, number] = portrait ? [0.2, -1.1, 0] : narrow ? [1.9, -1.2, 0] : [offsetX, 0, 0];
+  return <points geometry={geometry} material={material} position={position} scale={scale} rotation={[0.08, 0, portrait ? tilt * 0.7 : tilt]} frustumCulled={false} />;
 }
