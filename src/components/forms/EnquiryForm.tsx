@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import emblem from "../../../public/brand/emblem.png";
 import { useActionState, useEffect, useId, useRef, type ReactNode } from "react";
 import { submitEnquiry } from "@/actions/enquiry";
 import { site } from "@/config/site";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { enquiryFor, type EnquiryField, type EnquiryState } from "@/lib/enquiry";
 import { cn } from "@/lib/cn";
 
@@ -23,6 +24,18 @@ export function EnquiryForm({ source }: { source: string }) {
   useEffect(() => {
     if (state.status !== "idle") statusRef.current?.focus();
   }, [state]);
+
+  if (state.status === "success" && state.whatsappHref) {
+    return (
+      <div ref={statusRef} tabIndex={-1} role="status" className="py-6 text-ink">
+        <h3 className="type-h2">Almost done, {state.name}.</h3>
+        <p className="mt-3 text-lg">Send us your details on WhatsApp and a Health Manager will call you back.</p>
+        <ButtonLink href={state.whatsappHref} size="lg" arrow className="mt-6">
+          Send on WhatsApp
+        </ButtonLink>
+      </div>
+    );
+  }
 
   if (state.status === "success") {
     return (
@@ -133,9 +146,9 @@ export function EnquiryForm({ source }: { source: string }) {
           <input type="checkbox" name="consent" required defaultChecked={val.consent === "on"} aria-invalid={!!err.consent} aria-describedby={describe("consent")} className="mt-1 size-6 shrink-0 accent-[var(--color-green-700)]" />
           <span className="text-ink-soft">
             I agree that Shri Health may call me about this request, as explained in the{" "}
-            <a href="/privacy" className="link">
+            <Link href="/privacy" className="link">
               privacy policy
-            </a>
+            </Link>
             .
           </span>
         </label>

@@ -41,7 +41,7 @@ export default function PlansPage() {
               Every lab test, listed
             </h2>
             <p className="measure mt-6 text-lg text-ink-soft">Samples are collected at home.</p>
-            <ImageReveal src="/images/photos/lab-test.webp" alt="A blood sample being taken from an older man at home" className="mt-10 aspect-[4/3]" position="40% center" />
+            <ImageReveal src="/images/photos/plans-lab.webp" alt="A lab technician holding a blood sample tube over a rack of samples" className="mt-10 aspect-[4/3]" position="55% center" />
           </div>
           <Stagger className="self-start border-t border-line">
             {panelOrder.map((id) => {

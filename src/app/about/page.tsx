@@ -57,7 +57,7 @@ export default function AboutPage() {
                 believe someone qualified should always be paying attention.
               </p>
             </Stagger>
-            <ImageReveal src="/images/photos/why-3.webp" alt="An older couple laughing together on a garden bench" className="mt-12 aspect-[4/3]" />
+            <ImageReveal src="/images/photos/about-why.webp" alt="A son with his arms around his father at home" className="mt-12 aspect-[4/3]" />
           </div>
           <figure className="self-start rounded-lg bg-green-900 p-8 text-white sm:p-12 lg:sticky lg:top-32">
             <ScrollWords as="blockquote" text="“We don’t sell health tests. We become your personal health team.”" className="font-display text-[2rem] leading-snug sm:text-[2.4rem]" />
@@ -69,7 +69,7 @@ export default function AboutPage() {
       </Section>
 
       <div className="px-3">
-        <ImageReveal src="/images/photos/why-1.webp" alt="Four older friends laughing together outdoors" className="mx-auto h-[55svh] max-w-[90rem] lg:h-[70svh]" sizes="100vw" drift={18} position="center 35%" />
+        <ImageReveal src="/images/photos/about-band.webp" alt="An older couple out for a walk in the park" className="mx-auto h-[55svh] max-w-[90rem] lg:h-[70svh]" sizes="100vw" drift={18} position="center 60%" />
       </div>
 
       <Section labelledBy="believe-heading">
@@ -101,7 +101,7 @@ export default function AboutPage() {
               </ButtonLink>
             </div>
           </Stagger>
-          <ImageReveal src="/images/photos/nurse-visit.webp" alt="A nurse visiting an older man at home" className="aspect-[4/3] h-full rounded-none" radius="0rem" />
+          <ImageReveal src="/images/photos/about-nurse.webp" alt="A smiling nurse with her arms around an older woman in a wheelchair" className="aspect-[4/3] h-full rounded-none" radius="0rem" />
         </div>
       </Section>
     </>

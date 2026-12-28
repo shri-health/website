@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/config/site";
 import { modelCredits, photoCredits } from "@/content/credits";
 import { pageMetadata } from "@/lib/seo";
@@ -50,7 +51,7 @@ export default function TermsPage() {
             <h2>Your enquiry</h2>
             <p className="mt-3">
               Please give accurate details and only share someone else’s details with their permission. How we use them is set
-              out in our <a href="/privacy">privacy policy</a>.
+              out in our <Link href="/privacy">privacy policy</Link>.
             </p>
           </div>
           <div>

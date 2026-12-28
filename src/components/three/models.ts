@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
+import { asset } from "@/lib/asset";
 
 /**
  * Shared loading for every open-source model on the site (see content/credits.ts).
@@ -15,7 +16,7 @@ import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 export const MODEL_FILES = ["body", "heart", "kidneys", "brain"] as const;
 export type ModelName = (typeof MODEL_FILES)[number];
 
-export const modelUrl = (name: ModelName) => `/models/${name}.glb`;
+export const modelUrl = (name: ModelName) => asset(`/models/${name}.glb`);
 
 const extend = (loader: GLTFLoader) => {
   loader.setMeshoptDecoder(MeshoptDecoder);

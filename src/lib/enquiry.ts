@@ -25,4 +25,4 @@ export type EnquiryField = keyof EnquiryInput;
 export type EnquiryState =
   | { status: "idle" }
   | { status: "error"; message: string; fieldErrors: Partial<Record<EnquiryField, string>>; values: Record<string, string> }
-  | { status: "success"; name: string; phone: string };
+  | { status: "success"; name: string; phone: string; /** GitHub Pages build: the request is sent by the visitor on WhatsApp. */ whatsappHref?: string };

@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { about, services, team, why, type ServiceCard } from "@/content/home";
 import { ButtonLink } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
 
@@ -64,7 +65,7 @@ export function Why() {
             {why.photos.map((p) => (
               <li key={p.src} className="overflow-hidden rounded-md bg-ivory-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt={p.alt} loading="lazy" className={cn("aspect-[3/2] h-full w-full object-cover", p.top && "object-top")} />
+                <img src={asset(p.src)} alt={p.alt} loading="lazy" className={cn("aspect-[3/2] h-full w-full object-cover", p.top && "object-top")} />
               </li>
             ))}
           </ul>
@@ -109,7 +110,7 @@ function Card({ c, i }: { c: ServiceCard; i: number }) {
       {c.img && (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={c.img} alt={c.alt ?? ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={asset(c.img)} alt={c.alt ?? ""} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/25 to-black/60" />
         </>
       )}
@@ -289,7 +290,7 @@ export function TeamRail() {
             <article key={m.role} className="relative flex h-[32rem] w-[70vw] shrink-0 flex-col overflow-hidden rounded-md bg-[linear-gradient(160deg,#dfe8e3,#c9d7d0)] sm:w-[21rem]">
               {m.img ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={m.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos ?? "center" }} />
+                <img src={asset(m.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos ?? "center" }} />
               ) : (
                 <span aria-hidden className="absolute inset-x-0 top-10 text-center text-[9rem] leading-none tracking-[-0.06em] text-green-700/12">
                   {String(i + 1).padStart(2, "0")}

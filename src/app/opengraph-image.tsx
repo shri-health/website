@@ -6,6 +6,8 @@ import { site } from "@/config/site";
 export const alt = `${site.name}: home health care for older adults`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Needed for the static GitHub Pages export.
+export const dynamic = "force-static";
 
 const emblem = `data:image/png;base64,${await readFile(join(process.cwd(), "public/brand/emblem.png"), "base64")}`;
 

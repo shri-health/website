@@ -76,11 +76,11 @@ export const team = {
   title: "The people you’ll actually see, every visit.",
   cards: [
     { role: "Health Manager", does: "Your one point of contact, day and night" },
-    { role: "Nurse", does: "Visits every 10 days", img: "/images/photos/team-nurse.webp", pos: "62% center" },
+    { role: "Nurse", does: "Visits every 10 days", img: "/images/photos/team-nurse.webp", pos: "center" },
     { role: "Doctor", does: "Reviews every report, monthly", img: "/images/photos/team-doctor.webp", pos: "center top" },
-    { role: "Nutritionist", does: "Meals planned around your health" },
+    { role: "Nutritionist", does: "Meals planned around your health", img: "/images/photos/team-nutritionist.webp", pos: "40% center" },
     { role: "Physical trainer", does: "Safe strength and balance", img: "/images/photos/team-trainer.webp", pos: "48% center" },
-    { role: "Psychologist", does: "Someone to talk to" },
+    { role: "Psychologist", does: "Someone to talk to", img: "/images/photos/team-psychologist.webp", pos: "center" },
   ] as TeamCard[],
 };
 

@@ -13,9 +13,9 @@ export function CareTeam() {
           </h2>
           <p className="measure mt-6 text-lg text-ink-soft">One small team that knows your history.</p>
           <div className="mt-10 grid grid-cols-2 gap-3">
-            <ImageReveal src="/images/photos/team-nurse.webp" alt="A nurse from the care team" position="62% center" className="row-span-2 aspect-[3/5]" sizes="(min-width: 1024px) 18vw, 50vw" drift={14} />
-            <ImageReveal src="/images/photos/team-doctor.webp" alt="A doctor from the care team" position="center top" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={6} />
-            <ImageReveal src="/images/photos/team-trainer.webp" alt="A physical trainer helping an older man exercise" position="45% center" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={8} />
+            <ImageReveal src="/images/photos/team-nurse.webp" alt="A smiling nurse from the care team" position="center" className="row-span-2 aspect-[3/5]" sizes="(min-width: 1024px) 18vw, 50vw" drift={14} />
+            <ImageReveal src="/images/photos/team-nutritionist.webp" alt="A nutritionist going through a meal plan with an older woman" position="40% center" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={6} />
+            <ImageReveal src="/images/photos/team-psychologist.webp" alt="A psychologist listening to an older woman" position="center" className="aspect-square" sizes="(min-width: 1024px) 18vw, 50vw" drift={8} />
           </div>
         </div>
 

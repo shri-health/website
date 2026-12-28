@@ -11,6 +11,9 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+// Needed for the static GitHub Pages export.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((r) => ({ url: `${site.url}${r.path}`, changeFrequency: r.changeFrequency, priority: r.priority }));
 }
