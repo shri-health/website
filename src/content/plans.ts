@@ -14,7 +14,10 @@ export type Plan = {
   summary: string;
   /** Things every plan in the group shares are listed once in `PlanGroup.shared`. */
   extras: string[];
+  /** The plan's lab panel. Shown once on the card, as a link to the test list; not repeated in `extras`. */
   screening: LabPanelId;
+  /** Card wording for the panel when it says more than the panel's name. */
+  screeningLabel?: string;
   highlighted?: boolean;
 };
 
@@ -62,7 +65,7 @@ export const planGroups: PlanGroup[] = [
         price: 5000,
         period: "month",
         summary: "Home visits, a monthly doctor consultation and routine blood tests.",
-        extras: ["1 doctor consultation", "General lab screening"],
+        extras: ["1 doctor consultation"],
         screening: "general",
       },
       {
@@ -75,11 +78,11 @@ export const planGroups: PlanGroup[] = [
           "6 doctor consultations",
           "2 specialist consultations included",
           "Medical and family history review",
-          "Exclusive and general lab screening",
           "Nutritionist, physical trainer and psychologist every month",
           "Pollution tests",
         ],
         screening: "exclusive",
+        screeningLabel: "Exclusive and general lab screening",
         highlighted: true,
       },
       {
@@ -92,11 +95,11 @@ export const planGroups: PlanGroup[] = [
           "12 doctor consultations",
           "4 specialist consultations included",
           "Medical and family history review",
-          "Executive check-up and enhanced lab screening",
           "Nutritionist, physical trainer and psychologist every month",
           "360° body check-up: bones, eyes, ENT, dental, breathing, gynaecology",
         ],
         screening: "executive",
+        screeningLabel: "Executive check-up and enhanced lab screening",
       },
     ],
   },
@@ -113,7 +116,7 @@ export const planGroups: PlanGroup[] = [
         price: 15000,
         period: "quarter",
         summary: "Core home care with advanced lab screening.",
-        extras: ["Advanced lab screening"],
+        extras: [],
         screening: "advanced",
       },
       {
@@ -123,7 +126,6 @@ export const planGroups: PlanGroup[] = [
         period: "quarter",
         summary: "Adds nutrition, fitness and emotional wellbeing support.",
         extras: [
-          "Exclusive lab screening",
           "Nutritionist support",
           "Physical trainer and psychologist every month",
           "Pollution tests",
@@ -138,7 +140,6 @@ export const planGroups: PlanGroup[] = [
         period: "quarter",
         summary: "Everything in Gold with an executive check-up and a 360° body check.",
         extras: [
-          "Executive check-up screening",
           "Nutritionist, physical trainer and psychologist every month",
           "360° body check-up: bones, eyes, ENT, dental, breathing, gynaecology",
         ],

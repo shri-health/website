@@ -30,7 +30,7 @@ export function PlanCard({ plan, detailed }: { plan: Plan; detailed?: boolean })
             <li className="flex gap-3">
               <span aria-hidden className={cn("mt-[0.7em] size-1.5 shrink-0 rounded-full", dark ? "bg-gold-300" : "bg-green-600")} />
               <a href={`#lab-${plan.screening}`} className={dark ? "underline underline-offset-4" : "link"}>
-                {labPanels[plan.screening].name}
+                {plan.screeningLabel ?? labPanels[plan.screening].name}
               </a>
             </li>
           </ul>

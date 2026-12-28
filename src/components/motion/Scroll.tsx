@@ -65,10 +65,12 @@ const deck = [
 
 /**
  * Steps as a deck of cards: each card pins near the top while the next one
- * slides up over it; the card underneath shrinks and dims a little. All cards
- * share one height and the list ends with some room, so the last card can
- * stick too: the deck settles into an even pile before it scrolls away. The dim
- * is an overlay's opacity, not a CSS filter: filters repaint the whole card
+ * slides up over it, and the card underneath dims a little. Cards keep one
+ * size (no shrinking), so the settled pile shows even strips and the last
+ * card doesn't look bigger than the rest. All cards share one height and
+ * the list ends with some room, so the last card can stick too: the deck
+ * settles into an even pile before it scrolls away. The dim is an overlay's
+ * opacity, not a CSS filter: filters repaint the whole card
  * every frame, and tweening one from "none" can start it at brightness(0).
  */
 export function StackSteps({ steps }: { steps: Step[] }) {
@@ -80,9 +82,7 @@ export function StackSteps({ steps }: { steps: Step[] }) {
       cards.forEach((card, i) => {
         const next = cards[i + 1];
         if (!next) return;
-        const st = { trigger: next, start: "top bottom", end: "top 20%", scrub: true };
-        gsap.fromTo(card.querySelector("[data-face]"), { scale: 1 }, { scale: 0.93, ease: "none", scrollTrigger: st });
-        gsap.fromTo(card.querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.16, ease: "none", scrollTrigger: st });
+        gsap.fromTo(card.querySelector("[data-shade]"), { opacity: 0 }, { opacity: 0.16, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true } });
       });
     },
     { scope: ref },
@@ -91,7 +91,7 @@ export function StackSteps({ steps }: { steps: Step[] }) {
     <ol ref={ref} className="mt-16 pb-[14svh]">
       {steps.map((s, i) => (
         <li key={s.title} data-card className="sticky mb-6 last:mb-0" style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}>
-          <div data-face className={cn("relative flex h-[min(34rem,calc(100svh-12.5rem))] origin-top flex-col overflow-hidden rounded-lg will-change-transform lg:grid lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
+          <div data-face className={cn("relative flex h-[min(34rem,calc(100svh-12.5rem))] flex-col overflow-hidden rounded-lg lg:grid lg:h-[min(34rem,72svh)] lg:grid-cols-[1fr_1.05fr]", deck[i % deck.length])}>
             <div className="flex shrink-0 flex-col p-6 sm:p-12 lg:shrink">
               <span className={cn("text-[3.5rem] leading-none tracking-[-0.05em] sm:text-[5rem] lg:text-[7rem]", i === 1 ? "text-white/25" : "text-green-700/20")}>{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-[clamp(1.6rem,1.3rem+1.4vw,2.6rem)] leading-tight tracking-[-0.02em] sm:mt-6 lg:mt-auto">{s.title}</h3>
