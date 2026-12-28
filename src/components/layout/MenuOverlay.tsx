@@ -33,7 +33,7 @@ export function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => v
   }, [open, onClose]);
 
   return (
-    <div ref={ref} id="site-menu" className="fixed inset-0 z-40 hidden bg-green-900 text-ivory" aria-hidden={!open}>
+    <div ref={ref} id="site-menu" className="fixed inset-0 z-[95] hidden bg-green-900 text-ivory" aria-hidden={!open}>
       <div className="mx-auto flex h-full max-w-[90rem] flex-col justify-between px-4 pb-10 pt-28 sm:px-6">
         <nav aria-label="Main">
           <ul>

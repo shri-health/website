@@ -29,7 +29,7 @@ export default function HomePage() {
       <ServicesRail />
       <About />
       <TeamRail />
-      <RideBlock className="z-[60] bg-surface" labelledBy="plans-heading">
+      <RideBlock className="z-[60] bg-ivory" labelledBy="plans-heading">
         <div className="mx-auto max-w-[90rem] px-4 py-28 sm:px-6 lg:px-10 lg:py-32">
           <PlansSection title="Choose your level of care" intro={`From ${formatRupees(lowestPlan.price)} a month. Every plan includes your Health Manager, three nurse visits a month and a connected health band.`} />
         </div>

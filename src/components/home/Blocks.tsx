@@ -47,7 +47,7 @@ export function Why() {
     { scope: ref },
   );
   return (
-    <RideBlock className="z-10 bg-surface" labelledBy="why-heading">
+    <RideBlock className="z-10 bg-ivory" labelledBy="why-heading">
       <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-32 lg:py-44">
         <Label>{why.eyebrow}</Label>
         <h2 id="why-heading" className="type-h2 mt-6">
@@ -191,7 +191,7 @@ export function About() {
     { scope: ref },
   );
   return (
-    <RideBlock className="z-40 bg-ivory-2" labelledBy="about-heading">
+    <RideBlock className="z-40 bg-ivory" labelledBy="about-heading">
       <div className="mx-auto grid max-w-[90rem] gap-16 px-4 py-28 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:px-10 lg:py-36">
         <div>
           <Label>{about.eyebrow}</Label>
@@ -251,12 +251,25 @@ export function TeamRail() {
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
-    // Drag to scroll with a mouse.
+    // Sideways trackpad swipes (and shift + wheel) scroll the rail. Lenis would
+    // otherwise take any wheel event with a trace of vertical movement.
+    const wheel = (e: WheelEvent) => {
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!sideways && !e.shiftKey) return;
+      e.stopPropagation();
+      if (!sideways) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    // Drag to scroll with a mouse. preventDefault stops the browser dragging the photo itself.
     let down = false;
     let sx = 0;
     let sl = 0;
     const pd = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      e.preventDefault();
       down = true;
       sx = e.clientX;
       sl = el.scrollLeft;
@@ -269,6 +282,7 @@ export function TeamRail() {
     window.addEventListener("pointerup", pu);
     return () => {
       el.removeEventListener("scroll", update);
+      el.removeEventListener("wheel", wheel);
       el.removeEventListener("pointerdown", pd);
       window.removeEventListener("pointermove", pm);
       window.removeEventListener("pointerup", pu);
@@ -276,7 +290,7 @@ export function TeamRail() {
   });
 
   return (
-    <RideBlock id="team" className="z-50 bg-ivory-2 pb-24" labelledBy="team-heading">
+    <RideBlock id="team" className="z-50 bg-ivory pb-24" labelledBy="team-heading">
       <div className="mx-auto max-w-[90rem] px-4 pt-6 sm:px-6 lg:px-10">
         <div ref={rail} className="-mx-4 flex cursor-grab select-none gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
           <div className="flex h-[32rem] w-[82vw] shrink-0 flex-col rounded-md bg-green-700 p-8 text-white sm:w-[28rem]">
@@ -290,7 +304,7 @@ export function TeamRail() {
             <article key={m.role} className="relative flex h-[32rem] w-[70vw] shrink-0 flex-col overflow-hidden rounded-md bg-[linear-gradient(160deg,#dfe8e3,#c9d7d0)] sm:w-[21rem]">
               {m.img ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={asset(m.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos ?? "center" }} />
+                <img src={asset(m.img)} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: m.pos ?? "center" }} />
               ) : (
                 <span aria-hidden className="absolute inset-x-0 top-10 text-center text-[9rem] leading-none tracking-[-0.06em] text-green-700/12">
                   {String(i + 1).padStart(2, "0")}
