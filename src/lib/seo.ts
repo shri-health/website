@@ -13,7 +13,7 @@ export function pageMetadata({ title, description, path }: { title?: string; des
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: title ? `${title} | ${site.name}` : `${site.name}: home health care for older adults`,
+      title: title ? `${title} | ${site.name}` : `${site.legalName}: Health Management as a Service`,
       description,
       url: path,
       siteName: site.name,
@@ -113,7 +113,7 @@ export function plansSchema() {
         billingDuration: isoPeriod[p.period].value,
         unitCode: isoPeriod[p.period].unit,
       },
-      url: `${site.url}/plans#${p.id}`,
+      url: `${site.url}/subscriptions#${p.id}`,
     })),
   };
 }

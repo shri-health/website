@@ -11,6 +11,13 @@ export const modelCredits: ModelCredit[] = [
   { file: "heart.glb", title: "Heart", author: "Poly by Google", license: "CC-BY 3.0", source: "https://poly.pizza/m/5POtMKIT_Ze" },
   { file: "kidneys.glb", title: "Kidneys", author: "Poly by Google", license: "CC-BY 3.0", source: "https://poly.pizza/m/fF04IGr3X6q" },
   { file: "brain.glb", title: "Brain", author: "J-Toastie", license: "CC-BY 3.0", source: "https://poly.pizza/m/YihDCHsOPO" },
+  // Organs in the body scan (CC0: no credit required, listed for transparency).
+  { file: "organ-brain.glb", title: "Anatomical Human Brain", author: "Mint", license: "CC0 1.0", source: "https://mint.gg/free-3d-models/anatomical-human-brain" },
+  { file: "organ-heart.glb", title: "Anatomical Human Heart", author: "Mint", license: "CC0 1.0", source: "https://mint.gg/free-3d-models/anatomical-human-heart" },
+  { file: "organ-lungs.glb", title: "Anatomical Human Lungs", author: "Mint", license: "CC0 1.0", source: "https://mint.gg/free-3d-models/anatomical-human-lungs" },
+  { file: "organ-liver.glb", title: "Anatomical Human Liver", author: "Mint", license: "CC0 1.0", source: "https://mint.gg/free-3d-models/anatomical-human-liver" },
+  { file: "organ-kidney.glb", title: "Anatomical Human Kidney", author: "Mint", license: "CC0 1.0", source: "https://mint.gg/free-3d-models/anatomical-human-kidney" },
+  { file: "organ-stomach.glb", title: "Anatomical Human Stomach", author: "Mint", license: "CC0 1.0", source: "https://mint.gg/free-3d-models/anatomical-human-stomach" },
 ];
 
 /**

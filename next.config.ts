@@ -35,6 +35,14 @@ const nextConfig: NextConfig = {
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders }];
         },
+        // Pages renamed in the revamp keep their old links working.
+        async redirects() {
+          return [
+            { source: "/plans", destination: "/subscriptions", permanent: true },
+            { source: "/about", destination: "/team", permanent: true },
+            { source: "/contact", destination: "/#enquiry", permanent: true },
+          ];
+        },
       }),
   turbopack: {
     rules: {

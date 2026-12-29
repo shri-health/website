@@ -1,47 +1,38 @@
-import { hero } from "@/content/home";
+import { hero } from "@/content/hmaas";
 import { ButtonLink } from "@/components/ui/Button";
-import { Label } from "@/components/ui/Label";
 import { Helix } from "./Helix";
 
-/** Hero: a rounded mint panel with the ink helix on the right. */
+/** Hero in the reference site's layout: the promise on the left, the flowing DNA on the right. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="relative z-0 overflow-hidden rounded-b-lg bg-ivory">
-      <Helix className="opacity-60 lg:opacity-100" />
-
-      <div className="relative z-20 mx-auto flex min-h-svh max-w-[90rem] flex-col px-4 pb-8 pt-36 sm:px-6 lg:px-10 lg:pt-44">
-        <div className="max-w-[46rem]">
-          <Label>{hero.eyebrow}</Label>
-          <h1 id="hero-heading" className="type-hero mt-7">
-            {hero.title}
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-line/70 bg-ivory">
+      <Helix className="opacity-30 lg:opacity-100" />
+      <div className="container-page relative py-16 lg:py-24">
+        <div className="max-w-[34rem]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-green-700/20 bg-white/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-green-700">
+            <span aria-hidden className="size-1.5 rounded-full bg-green-600" />
+            {hero.eyebrow}
+          </span>
+          <h1 id="hero-heading" className="type-hero mt-6 text-ink">
+            We don’t just give you a health report. <em className="text-green-700">We stay with you throughout the year.</em>
           </h1>
-          <p className="mt-8 max-w-[33rem] text-lg leading-relaxed text-ink-soft">{hero.body}</p>
-        </div>
-
-        <div className="mt-auto pt-16">
-          <div className="border-t border-ink/10 pt-8 lg:flex lg:items-end lg:justify-between lg:gap-10">
-            <div>
-              <p className="flex items-center gap-4 text-[1.0625rem] text-green-700">
-                {hero.trust}
-                <span aria-hidden className="hidden h-px w-12 bg-green-700/60 sm:block" />
-              </p>
-              <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-                <ButtonLink href="/contact#enquiry" size="lg">
-                  Book a home visit
-                </ButtonLink>
-                <ButtonLink href="#services" size="lg" variant="soft">
-                  Our services
-                </ButtonLink>
-              </div>
-            </div>
-            <ul className="mt-8 flex max-w-[32rem] flex-wrap justify-start gap-2 sm:mt-10 sm:gap-2.5 lg:mt-0 lg:justify-end">
-              {hero.chips.map((c) => (
-                <li key={c} className="rounded-full bg-surface/85 px-4 py-2 text-[0.95rem] shadow-[inset_0_0_0_1px_var(--color-line)] sm:px-6 sm:py-3 sm:text-[1.0625rem] backdrop-blur">
-                  {c}
-                </li>
-              ))}
-            </ul>
+          <p className="mt-6 leading-relaxed text-ink-soft">{hero.body}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="#enquiry" size="lg">
+              Request a callback
+            </ButtonLink>
+            <ButtonLink href="/subscriptions" size="lg" variant="outline">
+              See the subscriptions
+            </ButtonLink>
           </div>
+          <dl className="mt-12 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+            {hero.facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[10px] uppercase tracking-[0.18em] text-ink-muted">{f.label}</dt>
+                <dd className="mt-1 text-[15px] text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

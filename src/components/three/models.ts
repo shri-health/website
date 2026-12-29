@@ -13,7 +13,7 @@ import { asset } from "@/lib/asset";
  * Files are meshopt-compressed GLBs in /public/models.
  */
 
-export const MODEL_FILES = ["body", "heart", "kidneys", "brain"] as const;
+export const MODEL_FILES = ["body", "heart", "kidneys", "brain", "organ-brain", "organ-heart", "organ-lungs", "organ-liver", "organ-kidney", "organ-stomach"] as const;
 export type ModelName = (typeof MODEL_FILES)[number];
 
 export const modelUrl = (name: ModelName) => asset(`/models/${name}.glb`);

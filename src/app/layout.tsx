@@ -1,39 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Google_Sans, Newsreader } from "next/font/google";
+import { Geist_Mono, Google_Sans } from "next/font/google";
 import { site } from "@/config/site";
-import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import "./globals.css";
 
-/* Google Sans: one friendly, very legible family for everything. */
-const gsans = Google_Sans({ subsets: ["latin"], variable: "--font-gsans", display: "swap", weight: ["400", "500"] });
+/* Google Sans everywhere, as on the previous website. */
+const gsans = Google_Sans({ subsets: ["latin"], variable: "--font-google-sans", display: "swap", weight: ["400", "500"], style: ["normal", "italic"] });
 
-/* Geist Mono: small technical labels only (section indices, data readouts). */
+/* Geist Mono: the small "Most chosen" tag on plan cards. */
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-
-/* Newsreader italic: the occasional accent phrase. */
-const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", weight: ["400", "500"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: home health care for older adults`,
+    default: `${site.legalName}: Health Management as a Service`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "home health care",
-    "elderly care at home",
+    "health management as a service",
+    "HMaaS",
+    "health membership",
+    "personal health manager",
     "nurse home visit",
-    "blood test at home",
-    "senior health plan",
-    "health manager",
     "preventive health check-up",
+    "wearable health tracking",
     "care for parents",
     site.serviceArea,
   ],
@@ -43,14 +38,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#edf2ef",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${gsans.variable} ${geistMono.variable} ${newsreader.variable}`}>
+    <html lang="en-IN" className={`${gsans.variable} ${geistMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <SiteHeader />
@@ -58,8 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <MobileActionBar />
-        <SmoothScroll />
       </body>
     </html>
   );

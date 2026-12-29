@@ -91,35 +91,30 @@ looks like a template, rethink it.
 
 ---
 
-## 4. Home page: Dantora layout
+## 4. Revamp layout (branch `revamp`)
 
-The home page is modelled on the **Dantora** template (getlayers.ai, Health / Science): "a medical clinic
-told through ink in water". Keep this structure; restyle content, never the pattern.
+Content and section order follow the revamp reference (shri-health-flow.base44.app) and the
+Shri Healthcare HMaaS document; colours are unchanged. Copy lives in `content/hmaas.ts` and
+`content/plans.ts`. Headings use **Fraunces light** (`type-hero`, `type-h2`, `font-display`); body is Google Sans.
 
-| Block | Component | Behaviour |
-|---|---|---|
-| Hero | `home/Hero.tsx` + `home/Helix*.tsx` | Rounded-bottom mint panel; particle double helix that sheds ink plumes on a noise field and parts around the cursor (no picture trail: removed at client request); chips + "trust" line + two pills |
-| Why | `home/Blocks.tsx` → `Why` | Centred statement; paragraph un-blurs word by word on scroll |
-| Services | `ServicesRail` | Pins and scrubs sideways under scroll (desktop); swipe on phones. Cards: butter / green / ink / image, numbered, circle arrow |
-| Media panel | `body-atlas/BodyAtlas` | Our interactive 3D Body Atlas in place of Dantora's full-width photo |
-| About | `About` | 2×2 numbers with left rules; statement words darken on scroll; two pills |
-| Team | `TeamRail` | Green intro card + role cards; drag/scroll rail with progress line |
-| Plans | `sections/PlansSection` | Switch, spotlight cards |
-| Contact | `home/ContactBlock.tsx` | Helix behind the heading; white "Request a call back" card (`forms/EnquiryForm`) |
+Navigation has exactly four pages: **Home**, **How it works**, **Subscriptions** (`/subscriptions`),
+**Team & partner hospitals** (`/team`). Old `/plans`, `/about`, `/contact` redirect (server build only).
 
-Every block after the hero uses `RideBlock` (rounded top, overlaps the previous block, lifts in as it arrives).
-Header (`layout/SiteHeader.tsx`): logo tile + nav box + "Contact us" arrow pill. Fonts: **Google Sans** everywhere.
-Colours: mint ground `ivory`, brand green `green-700`, butter `butter` (from the logo gold).
+Every page ends with `sections/CtaSection` (`id="enquiry"`: helix behind, three steps, callback form).
+The header pill, the mobile action bar and every hero link to `#enquiry`. Plan cards link to
+`?about=<plan id>#enquiry`, which retitles the form for that plan (`content/topics.ts`, built from the plans).
 
-### Photography (client action)
-Dantora relies on real photos. Until Shri Health supplies its own (real nurses, doctors, members), image
-slots use renders we own (`public/images/renders/`: Body Atlas and wristband stills) and brand-colour cards.
-To add photos: put WebP files in `public/images/photos/`, then set `img` on items in `src/content/home.ts`
-(`services.cards[].img`, `team.cards[].img`). Use only photos you own or have licensed; credit
-CC images in the small print on `/terms`.
+| Page | Sections |
+|---|---|
+| Home | `home/Hero` (DNA helix, unchanged) → `ProblemSection` → `CareCircle` → `HowItWorks` + body scan → `PlansSection` → `HospitalsSection` → CTA |
+| How it works | `PageHero` → `HowItWorks detailed` → `YearRhythm` → `FeatureColumns` → CTA |
+| Subscriptions | `PageHero` → `PlansSection detailed` → `ComparisonTables` → `ScreeningPanels` → `Exclusions` → CTA |
+| Team & partner hospitals | `PageHero` → `TeamSection` → `HospitalsSection detailed` → CTA |
 
-Primitives in `components/motion/`: `RevealText`, `Magnetic`, `SpotlightCard`, `Marquee`, `ScrollWords`.
-Import GSAP only from `@/components/motion/gsap`. Every animation respects `prefers-reduced-motion`.
+Design rules for the revamp: fewer boxes. Prefer hairline rows and open columns to card grids; let one
+visual carry each section (the alarm trace, the care circle, the year ribbons, the body scan).
+**No photographs of people**: `public/images/photos` was removed; do not add images of real humans.
+The plan cards (`PlanCard` + `PlansSection`: deal-in, price count-up, spotlight tilt) and the hero helix are deliberately unchanged.
 
 ## 5. 3D architecture
 
@@ -155,7 +150,15 @@ via an alpha gradient. Procedural `RoomEnvironment` lighting.
   each with its own `AnimationMixer` and clips `Idle/Walk/Sitting/Clapping`.
 - The screenless band is attached to Dadaji's `LowerArm.R` bone.
 
-### Body Atlas (`components/body-atlas/`)
+### Body scan (`components/body-scan/`)
+- `BodyScan` (UI: lazy mount, live report list, 180° slider, drag to turn) + `BodyScanScene` (three.js).
+- Body = CC-BY "Male base" as an x-ray fresnel shell; skeleton and nerves are procedural (merged geometry);
+  heart, brain and kidneys are real models, thyroid/lungs/liver are glow volumes.
+- A scan ring sweeps head to toe (8 s), then holds the finished report (3 s). Layers are faint below the
+  line and lit above it. Report rows come from `scanStops` in `content/hmaas.ts` (`y` = height on the 1.75 m figure).
+- Rotation is clamped to ±90°; idle, the body sways gently around where the visitor left it.
+
+### Body Atlas (removed; for history)
 - Body = CC-BY "Male base" with a fresnel shell shader. Heart, brain and kidneys are real models;
   liver, pancreas, thyroid, lungs and bones are labelled glow volumes. It is labelled **illustrative**.
 - Camera focus and distance per system come from `content/atlas.ts`.

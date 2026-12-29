@@ -1,13 +1,13 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 
 /**
  * Ink in water: a double helix made of particles that never stops shedding
  * plumes. Plumes drift outward on an evolving noise field and fade, then the
- * particles re-form on the helix. Particles part around the cursor.
+ * particles re-form on the helix. 
  * Everything moves in the vertex shader, so the CPU does almost nothing.
  */
 
@@ -39,9 +39,6 @@ float snoise(vec3 v){
 const vertex = /* glsl */ `
 ${NOISE}
 uniform float uTime;
-uniform vec2 uMouse;
-uniform float uMouseOn;
-uniform float uAspect;
 uniform float uScale;
 attribute float aT;
 attribute float aKind;
@@ -80,16 +77,7 @@ void main() {
   pos += flow * 0.05 * (1.0 - sheds);
 
   vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-  vec4 clip = projectionMatrix * mv;
-
-  // Part around the cursor (in screen space, aspect-corrected).
-  vec2 ndc = clip.xy / clip.w;
-  vec2 d = (ndc - uMouse) * vec2(uAspect, 1.0);
-  float dist = length(d);
-  float push = smoothstep(0.32, 0.0, dist) * 0.22 * uMouseOn;
-  ndc += normalize(d + 0.0001) / vec2(uAspect, 1.0) * push;
-  clip.xy = ndc * clip.w;
-  gl_Position = clip;
+  gl_Position = projectionMatrix * mv;
 
   // Depth of field: far from the focal plane = bigger and softer.
   float focus = abs(-mv.z - 8.0);
@@ -134,7 +122,6 @@ export default function HelixScene({ offsetX = 2.2, tilt = -0.5, reducedMotion, 
 
 function Helix({ offsetX, tilt, reducedMotion, count }: { offsetX: number; tilt: number; reducedMotion: boolean; count: number }) {
   const { size, gl } = useThree();
-  const mouse = useRef({ x: 9, y: 9, on: 0, tx: 9, ty: 9 });
 
   const { geometry, material } = useMemo(() => {
     let s = 1;
@@ -166,7 +153,7 @@ function Helix({ offsetX, tilt, reducedMotion, count }: { offsetX: number; tilt:
     const mat = new THREE.ShaderMaterial({
       vertexShader: vertex,
       fragmentShader: fragment,
-      uniforms: { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(9, 9) }, uMouseOn: { value: 0 }, uAspect: { value: 1 }, uScale: { value: 1 } },
+      uniforms: { uTime: { value: 0 }, uScale: { value: 1 } },
       transparent: true,
       depthWrite: false,
     });
@@ -175,30 +162,9 @@ function Helix({ offsetX, tilt, reducedMotion, count }: { offsetX: number; tilt:
 
   useEffect(() => () => (geometry.dispose(), material.dispose()), [geometry, material]);
 
-  // Cursor in normalised device coordinates of this canvas.
-  useEffect(() => {
-    const el = gl.domElement;
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      mouse.current.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      mouse.current.ty = -(((e.clientY - r.top) / r.height) * 2 - 1);
-      mouse.current.on = inside ? 1 : 0;
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [gl]);
-
-  useFrame(({ clock }, dt) => {
+  useFrame(({ clock }) => {
     const u = material.uniforms;
     if (!reducedMotion) u.uTime.value = clock.elapsedTime;
-    const m = mouse.current;
-    const k = 1 - Math.exp(-8 * Math.min(dt, 0.1));
-    m.x += (m.tx - m.x) * k;
-    m.y += (m.ty - m.y) * k;
-    u.uMouse.value.set(m.x, m.y);
-    u.uMouseOn.value += (m.on - u.uMouseOn.value) * k;
-    u.uAspect.value = size.width / size.height;
     u.uScale.value = gl.getPixelRatio() * Math.min(1.4, size.height / 800) * 1.6;
   });
 

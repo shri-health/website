@@ -3,9 +3,7 @@
 import { useRef, useState } from "react";
 import { planGroups } from "@/content/plans";
 import { cn } from "@/lib/cn";
-import { Label } from "@/components/ui/Label";
 import { gsap, prefersReducedMotion, useGSAP } from "@/components/motion/gsap";
-import { RevealText } from "@/components/motion/RevealText";
 import { PlanCard } from "./PlanCard";
 
 /**
@@ -40,12 +38,14 @@ export function PlansSection({ detailed, title, intro, headingId = "plans-headin
     <div ref={root}>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <Label>Plans</Label>
-          <RevealText id={headingId} text={title} className="type-h2 mt-5" />
-          <p className="measure mt-5 text-lg text-ink-soft">{intro}</p>
+          <p className="eyebrow">Subscriptions</p>
+          <h2 id={headingId} className="type-h2 mt-3">
+            {title}
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink-soft">{intro}</p>
         </div>
         <div role="tablist" aria-label="How you would like to pay" className="relative inline-grid grid-cols-2 self-start rounded-full bg-ivory-2 p-1 lg:self-auto">
-          <span aria-hidden className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]" style={{ transform: `translateX(${index * 100}%)` }} />
+          <span aria-hidden className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-green-700 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)]" style={{ transform: `translateX(${index * 100}%)` }} />
           {planGroups.map((g, i) => (
             <button
               key={g.id}
@@ -55,7 +55,7 @@ export function PlansSection({ detailed, title, intro, headingId = "plans-headin
               aria-selected={index === i}
               aria-controls={`panel-${g.id}`}
               onClick={() => setIndex(i)}
-              className={cn("relative h-12 rounded-full px-6 font-medium transition-colors duration-300", index === i ? "text-white" : "text-ink-soft hover:text-ink")}
+              className={cn("relative h-10 rounded-full px-5 text-sm transition-colors duration-300", index === i ? "text-white" : "text-ink-soft hover:text-ink")}
             >
               {g.tab}
             </button>
@@ -75,7 +75,7 @@ export function PlansSection({ detailed, title, intro, headingId = "plans-headin
           {/* What the cards share, said once beneath them: an open checklist, not another card. */}
           {detailed && (
             <div className="mt-12 border-t border-line pt-8 lg:mt-16 lg:grid lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16 lg:pt-10">
-              <h3 className="text-xl leading-snug tracking-[-0.01em]">
+              <h3 className="type-h3">
                 Included in every {g.tab.toLowerCase()} plan
               </h3>
               <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:mt-0 lg:grid-cols-3">

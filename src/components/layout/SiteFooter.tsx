@@ -1,25 +1,24 @@
 import Link from "next/link";
 import { footerNav, site } from "@/config/site";
 import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
-import { Label } from "@/components/ui/Label";
 
-/** Footer: contact and links on a grid, then the name set edge to edge. */
+/** Footer (the previous Shri Health design, kept as is): contact and links on a grid, then the name set edge to edge. */
 export function SiteFooter() {
   const { contact } = site;
   return (
-    <footer className="relative overflow-hidden bg-green-900 pb-24 text-white/70 sm:pb-0">
+    <footer className="relative overflow-hidden bg-green-900 pb-24 font-gsans text-white/70 sm:pb-0">
       <div className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-6">
         <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
-            <Label onDark>Talk to us</Label>
-            <a href={contact.phoneHref} className="mt-6 block font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-medium leading-none tracking-[-0.03em] text-ivory hover:text-gold-300">
+            <span className="type-label block text-white/75">Talk to us</span>
+            <a href={contact.phoneHref} className="mt-6 block font-gsans text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-medium leading-none tracking-[-0.03em] text-ivory hover:text-gold-300">
               {contact.phoneDisplay}
             </a>
             <p className="mt-3">Our Customer Support team can assist you with appointments, service availability, home visits, payments, and other healthcare-related queries. 24 hours a day.</p>
             <AppStoreButtons onDark className="mt-8" />
           </div>
           <nav aria-label="Footer">
-            <Label onDark>Explore</Label>
+            <span className="type-label block text-white/75">Explore</span>
             <ul className="mt-6 space-y-2.5">
               {footerNav.map((item) => (
                 <li key={item.href}>
@@ -31,7 +30,7 @@ export function SiteFooter() {
             </ul>
           </nav>
           <div>
-            <Label onDark>Elsewhere</Label>
+            <span className="type-label block text-white/75">Elsewhere</span>
             <ul className="mt-6 space-y-2.5">
               <li>
                 <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
@@ -59,7 +58,7 @@ export function SiteFooter() {
           <span>A care membership, not insurance. In an emergency, call 112.</span>
         </div>
       </div>
-      <p aria-hidden className="pointer-events-none select-none whitespace-nowrap text-center font-display text-[20.5vw] font-medium leading-[0.78] tracking-[-0.06em] text-ivory/[0.08]">
+      <p aria-hidden className="pointer-events-none select-none whitespace-nowrap text-center font-gsans text-[20.5vw] font-medium leading-[0.78] tracking-[-0.06em] text-ivory/[0.08]">
         Shri Health
       </p>
     </footer>

@@ -9,7 +9,7 @@ export const site = {
   legalName: "Shri Healthcare",
   tagline: "Your health, our priority.",
   description:
-    "Home health care for older adults. A nurse visits every 10 days, doctors review every report, and a screenless health band keeps watch in between. One Health Manager to call, all year.",
+    "Health Management as a Service: a yearly membership with a dedicated Health Manager, nurse visits every 10 days, wearable tracking, periodic assessments and coordination with the hospitals you choose. We don't just give you a health report. We stay with you throughout the year.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.shrihealthcare.in").replace(/\/$/, ""), // TODO(client): final domain
   locale: "en_IN",
   serviceArea: "Delhi NCR", // TODO(client): confirm cities served
@@ -39,15 +39,15 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "How it works", href: "/how-it-works" },
-  { label: "Plans", href: "/plans" },
-  { label: "About us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Subscriptions", href: "/subscriptions" },
+  { label: "Team & partner hospitals", href: "/team" },
 ];
 
 export const footerNav: NavItem[] = [
   ...mainNav,
-  { label: "Book a home visit", href: "/contact#enquiry" },
+  { label: "Request a callback", href: "#enquiry" },
   { label: "Privacy policy", href: "/privacy" },
   { label: "Terms of use", href: "/terms" },
 ];

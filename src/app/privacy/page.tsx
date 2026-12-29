@@ -1,7 +1,8 @@
 import { site } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/ui/Section";
-import { PageHero } from "@/components/sections/PageHero";
+import { Callback } from "@/components/sections/Callback";
+import { PageIntro } from "@/components/sections/PageIntro";
 
 export const metadata = pageMetadata({
   title: "Privacy policy",
@@ -13,9 +14,9 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero crumb="Privacy policy" path="/privacy" title="Privacy policy" intro="This page explains what happens to the details you share with us through this website, in plain language." />
+      <PageIntro crumb="Privacy policy" path="/privacy" title="Privacy policy" intro="This page explains what happens to the details you share with us through this website, in plain language." />
       <Section>
-        <div className="measure space-y-10 text-lg text-ink-soft [&_a]:link [&_h2]:type-h3 [&_h2]:text-ink">
+        <div className="max-w-3xl space-y-10 text-lg text-ink-soft [&_a]:link [&_h2]:type-h3 [&_h2]:text-ink">
           <div>
             <h2>What we collect</h2>
             <p className="mt-3">
@@ -52,6 +53,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </Section>
+      <Callback source="privacy" />
     </>
   );
 }
