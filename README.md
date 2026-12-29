@@ -2,7 +2,7 @@
 
 Marketing website for **Shri Health**: doctor-led home health care for older adults in Delhi NCR.
 
-Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, three.js / React Three Fiber,
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, three.js / React Three Fiber, 
 GSAP + ScrollTrigger and Lenis.
 
 ## Run it
