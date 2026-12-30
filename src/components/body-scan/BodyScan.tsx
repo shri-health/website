@@ -36,6 +36,10 @@ export function BodyScan({ left, className }: { left?: ReactNode; className?: st
       queueMicrotask(() => (setWebgl(false), setProgress({ stop: scanStops.length - 1, done: true })));
       return;
     }
+    // Load the scene and its models as soon as the page is idle, so the figure is ready before it scrolls into view.
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
+    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
+    const handle = idle(() => setLoad(true), { timeout: 1500 });
     const io = new IntersectionObserver(
       ([e]) => {
         setActive(e.isIntersecting);
@@ -44,7 +48,7 @@ export function BodyScan({ left, className }: { left?: ReactNode; className?: st
       { rootMargin: "300px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => (cancelIdle(handle), io.disconnect());
   }, []);
 
   const onProgress = useCallback((stop: number, done: boolean) => setProgress({ stop, done }), []);

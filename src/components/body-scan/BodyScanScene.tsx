@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { scanStops } from "@/content/hmaas";
-import { useModel } from "@/components/three/models";
+import { preloadModels, useModel } from "@/components/three/models";
 import { networkGeometry } from "./network";
 import { damp } from "@/components/three/scrollStory";
 
@@ -289,6 +289,9 @@ const organs: Organ[] = [
   { id: "kidney-r", model: "organ-kidney", fit: { height: 0.11 }, at: [-0.055, 0.965, -0.05], y: 1.06 },
   { id: "kidney-l", model: "organ-kidney", fit: { height: 0.11 }, at: [0.055, 0.965, -0.05], y: 1.06, mirror: true },
 ];
+
+// Fetch the body and every organ at once as soon as this module loads, instead of one after another under Suspense.
+preloadModels(["body", ...new Set(organs.map((o) => o.model))]);
 
 function Organs({ scanY, time }: { scanY: Uniform; time: Uniform }) {
   return (

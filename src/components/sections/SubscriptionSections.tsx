@@ -1,5 +1,6 @@
 import { clarification } from "@/content/hmaas";
 import { comparison, exclusions, labPanels, planGroups, type LabPanelId } from "@/content/plans";
+import { RevealGroup } from "@/components/motion/RevealGroup";
 import { Section, SectionHeading } from "@/components/ui/Section";
 
 /** Every inclusion, side by side, one table per group of packs. Scrolls sideways on phones. */
@@ -64,25 +65,28 @@ export function Screening() {
   return (
     <Section id="screening" labelledBy="screening-heading">
       <SectionHeading id="screening-heading" eyebrow="Path-Lab screening" title="Screening that is planned, not improvised." intro="Five diagnostic categories, run through associated laboratory partners and always in line with medical advice. Your pack decides how deep the panel goes." />
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {panels.map(({ id, note }) => {
           const panel = labPanels[id];
           return (
-            <div key={id} id={`lab-${id}`} className="scroll-mt-24 rounded-2xl border border-line p-6">
-              <h3 className="type-h3">{panel.name.replace(" lab screening", "")}</h3>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-green-700">{note}</p>
-              <ul className="mt-4 space-y-1.5">
-                {panel.groups.flatMap((g) => g.tests).map((t) => (
-                  <li key={t} className="flex gap-2 text-sm text-ink-soft">
-                    <span aria-hidden className="mt-[0.55em] size-1 shrink-0 rounded-full bg-green-600" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <li key={id} id={`lab-${id}`} data-card className="scroll-mt-24">
+              <div className="card-live group/card h-full rounded-2xl border border-line bg-surface p-6">
+                <h3 className="type-h3">{panel.name.replace(" lab screening", "")}</h3>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-green-700">{note}</p>
+                <span aria-hidden className="mt-4 block h-px w-6 bg-green-600/40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/card:w-14 group-hover/card:bg-green-700" />
+                <ul className="mt-4 space-y-1.5">
+                  {panel.groups.flatMap((g) => g.tests).map((t) => (
+                    <li key={t} className="flex gap-2 text-sm text-ink-soft">
+                      <span aria-hidden className="mt-[0.55em] size-1 shrink-0 rounded-full bg-green-600" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
           );
         })}
-      </div>
+      </RevealGroup>
 
       {/* The executive check-up as an open row under the panels, not another card. */}
       <div id="lab-executive" className="mt-14 grid scroll-mt-24 gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">

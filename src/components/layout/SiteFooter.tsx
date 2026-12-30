@@ -6,7 +6,7 @@ import { AppStoreButtons } from "@/components/ui/AppStoreButtons";
 export function SiteFooter() {
   const { contact } = site;
   return (
-    <footer className="relative overflow-hidden bg-green-900 pb-24 font-gsans text-white/70 sm:pb-0">
+    <footer className="relative overflow-hidden bg-green-900 font-gsans text-white/70">
       <div className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-6">
         <div className="grid gap-12 border-b border-white/12 pb-14 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>

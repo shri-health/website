@@ -1,4 +1,5 @@
 import { features, hospitals, team, year } from "@/content/hmaas";
+import { RevealGroup } from "@/components/motion/RevealGroup";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { PartnerLogos } from "./PartnerLogos";
@@ -76,14 +77,17 @@ export function Hospitals({ detailed }: { detailed?: boolean }) {
       <div className="mt-12 border-y border-line py-8">
         <PartnerLogos />
       </div>
-      <ul className="mt-12 grid gap-5 md:grid-cols-3">
+      <RevealGroup className="mt-12 grid gap-5 md:grid-cols-3">
         {hospitals.points.map((p) => (
-          <li key={p.title} className="rounded-2xl border border-line bg-ivory/40 p-6">
-            <h3 className="type-h3">{p.title}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{p.body}</p>
+          <li key={p.title} data-card>
+            <div className="card-live group/card h-full rounded-2xl border border-line bg-ivory/40 p-6 hover:bg-surface">
+              <span aria-hidden className="block h-px w-6 bg-green-600/40 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/card:w-14 group-hover/card:bg-green-700" />
+              <h3 className="type-h3 mt-4">{p.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{p.body}</p>
+            </div>
           </li>
         ))}
-      </ul>
+      </RevealGroup>
 
       {detailed ? (
         <div className="mt-5 overflow-hidden rounded-2xl bg-green-700 text-white">

@@ -8,7 +8,7 @@ export function PlanCard({ plan, detailed }: { plan: Plan; detailed?: boolean })
   const dark = plan.highlighted;
   return (
     <SpotlightCard className={cn("h-full rounded-2xl", dark ? "bg-green-800 text-white shadow-panel" : "bg-surface ring-1 ring-line")}>
-      <article id={plan.id} className="relative flex h-full scroll-mt-24 flex-col p-6">
+      <article id={plan.id} className="relative flex h-full scroll-mt-24 flex-col p-6 text-start">
         <div className="flex items-center justify-between gap-4">
           <h3 className="type-h3">{plan.name}</h3>
           {dark && <span className="rounded-full bg-white px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-green-800">Most chosen</span>}
